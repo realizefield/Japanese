@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js"></script>
+<script>
+// 体験版（目印 gamba_demo_start があるブラウザ）では第7回まで。本科の生徒さんには影響なし
+(function(){var d=false;try{d=!!parseInt(localStorage.getItem("gamba_demo_start"),10)}catch(e){}
+if(!d)return;var c=function(){var m=location.hash.match(/^#l(\d\d)$/);if((m&&+m[1]>7)||/^#(t\d+|kakomon)$/.test(location.hash))location.replace("https://realizefield.github.io/gamba-kounin-demo/gamba-kounin-demo.html?from=limit")};
+c();addEventListener("hashchange",c)})();
+</script><title>高認漢文 はじめから合格まで</title>
+<meta name="description" content="高認の漢文を、はじめから過去問まで学ぶ教材">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4faf6;--paper:#fffdf5;--card:#fff;--ink:#152d37;--sub:#4d636b;--line:#cfe2db;--teal:#006453;--pale:#dff1ea;--pink:#e2447c;--pinkbg:#ffe6ef;--yel:#ffd23f;--red:#c62a3a;--ok:#177245;--okbg:#e0f5e8;--oku:#1f5fae;--ruby:#4d636b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.8 "Zen Maru Gothic","BIZ UDGothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+button,a.btn{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+.top{background:var(--teal);color:#fff}
+.top .w{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
+.top a{color:#fff;text-decoration:none;font-weight:700;padding:8px 4px;font-size:15px}
+.top a.t{font-weight:900;font-size:18px;margin-right:auto}
+.top a[aria-current]{border-bottom:3px solid var(--yel)}
+h1,h2,h3{line-height:1.25;font-weight:900;margin:0;text-wrap:balance}
+.hero{background:var(--teal);color:#fff;padding:18px 0 40px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.1}
+.hero p{max-width:32em;margin:14px 0 20px}
+.demo{background:var(--paper);color:var(--ink);border-radius:22px;padding:14px;box-shadow:10px 10px 0 var(--yel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:var(--pink);color:#fff!important;font-weight:900!important;padding:9px 24px;text-decoration:none}
+.btn.s{background:var(--card);color:var(--teal)!important;box-shadow:inset 0 0 0 2px var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+section.part{padding:34px 0 8px}
+section.part h2{font-size:26px;margin-bottom:14px}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.path a{display:flex;flex-direction:column;height:100%;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px 14px;color:var(--ink);text-decoration:none;transition:transform .15s}
+.path a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.path .n{font-size:14px;font-weight:700;color:var(--teal)}
+.path b{font-size:18px;line-height:1.35;font-weight:900}
+.path .m{font-size:14px;color:var(--sub);line-height:1.5;margin-top:4px}
+.path .d{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--sub)}
+.path a.done{background:var(--okbg);border-color:#9fd3b5}.path a.done .d{color:var(--ok)}
+.path a.now{border-color:var(--pink);box-shadow:5px 5px 0 var(--yel)}
+.plan{width:100%;border-collapse:collapse;font-size:16px}.plan td,.plan th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.plan th{white-space:nowrap;color:var(--teal);width:6.5em}
+.head{padding:26px 0 12px}.head .n{font-weight:700;color:var(--teal);margin:0}.head h1{font-size:clamp(28px,5vw,38px)}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tabs button{border:2px solid var(--teal);background:var(--card);color:var(--teal);border-radius:12px;font-weight:900;padding:6px 16px}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.stage{background:var(--teal);border-radius:24px;padding:18px;color:#fff}
+.say{display:flex;gap:14px;align-items:flex-start}
+.ava{flex:0 0 66px;height:66px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-weight:900;font-size:15px;border:4px solid #fff}
+.ava.on{animation:hop .5s infinite alternate}
+@keyframes hop{to{transform:translateY(-5px)}}
+.bub{position:relative;flex:1;background:#fff;color:var(--ink);border-radius:18px;padding:12px 18px;font-weight:700;font-size:18px;min-height:86px}
+.bub::before{content:"";position:absolute;left:-10px;top:24px;border:6px solid transparent;border-right-color:#fff}
+.board{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;margin:14px 0;min-height:290px;display:grid;align-content:center;justify-items:center;gap:12px}
+.board .cl{margin-bottom:5px}
+.board .kan{height:auto;min-height:230px;max-height:640px;padding:6px}
+.big{font-size:clamp(19px,3.4vw,25px);line-height:1.9;text-align:center}
+.big b{color:var(--pink);font-weight:900}
+#auto.on{background:var(--yel);box-shadow:none;color:var(--ink)!important}.hint{margin:8px 0 0;font-size:14px;font-weight:700;text-align:right}.hint:empty{display:none}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:var(--yel)}
+.ctl{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.cl.lit>b{background:var(--yel);border-radius:7px}
+.cl .no{position:absolute;left:-3px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--pink);color:#fff;font:700 11px/17px sans-serif;text-align:center;writing-mode:horizontal-tb;z-index:2}
+.rd{display:flex;flex-direction:row-reverse;gap:14px;justify-content:center;align-items:flex-start;max-width:100%}.rd .kan{flex:none}
+.out{writing-mode:vertical-rl;min-width:2em;height:360px;font-size:21px;line-height:2;font-weight:700;font-family:"Noto Serif JP",serif;border-right:1px dashed var(--line);padding:6px 6px 0 0}.demo .out{height:230px}
+.tap .cl{cursor:pointer}.tap .cl:hover>b{background:var(--pale);border-radius:7px}.tap .cl.lit>b{background:var(--yel)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+.cards button{width:148px;min-height:128px;border-radius:16px;border:3px solid var(--teal);background:#fff;padding:6px;font-weight:700;line-height:1.4;display:grid;place-content:center;text-align:center}
+.cards .z,.cards .zz{writing-mode:vertical-rl;justify-self:center;text-align:left}.cards .z{font:600 34px/1.2 "Noto Serif JP",serif}.cards .z.l{font-size:23px}
+.cards button.open{background:var(--pinkbg);border-color:var(--pink)}
+.cards .y{color:var(--pink);font-size:17px;font-weight:900}.cards .i{font-size:14px}.cards .zz{font:600 17px "Noto Serif JP",serif}
+.boxo{display:inline-block;border:4px solid var(--teal);border-radius:14px;padding:6px 16px}.boxi{display:inline-block;border:4px solid var(--pink);border-radius:10px;padding:2px 14px;margin:0 6px}.vt .boxo{padding:14px 8px}.vt .boxi{padding:12px 6px;margin:6px 0}.big .vt{font-size:inherit;line-height:1.8}
+.card{background:var(--card);border-radius:18px;padding:16px 20px;margin:14px 0;border:1px solid var(--line)}
+.card h2{font-size:21px;margin-bottom:8px}.card ul{margin:0;padding-left:1.2em}
+.past{background:var(--yel);border:0;font-weight:700;display:flex;flex-direction:row-reverse;gap:14px;justify-content:space-between;align-items:center}.past .kan{background:none}
+.exs{display:flex;flex-wrap:wrap;gap:14px}.exs>div{flex:1 1 260px;justify-content:space-between;background:var(--paper);border-radius:14px;padding:10px;display:flex;gap:6px;align-items:center}.exs p{margin:2px 0;font-size:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.q .qt{font-weight:700;margin:0 0 12px;font-size:18px}.q .pt{font-size:14px;color:var(--sub);font-weight:700;margin:0}
+.opts{display:grid;gap:9px}
+.opts button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;line-height:1.6;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--teal);background:var(--pale)}
+.opts .k{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.opts .right{border-color:var(--ok);background:var(--okbg);font-weight:700}.opts .wrong{border-color:var(--red);background:#fdeaec}
+.exp{margin:12px 0 0;border-radius:12px;background:var(--pale);padding:10px 14px;font-size:16px}
+.exp a{color:var(--teal);font-weight:700}
+.res{text-align:center;background:var(--yel);border:0}.res .sc{font-size:44px;font-weight:900;line-height:1.2;margin:0}
+.tl{font-weight:900;margin:14px 0 6px}.src{text-align:right;font-size:14px;color:var(--sub);margin:4px 0}
+.notes{list-style:none;padding:0;margin:0;font-size:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 20px}.notes b{font-family:"Noto Serif JP",serif;margin-right:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:12px 0}summary{cursor:pointer;font-weight:700;padding:9px 0;min-height:44px}
+.serif{font-family:"Noto Serif JP",serif}
+.pq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;border-top:1px solid var(--line);padding:10px 0}.pq .no{font-weight:900;color:var(--teal)}.pq p{margin:0;font-size:16px}.pq .vt{font-size:21px}.pq button{border:2px solid var(--teal);background:#fff;border-radius:999px;padding:2px 16px;font-weight:700;font-size:15px;margin-top:6px}
+.tag{display:inline-block;background:var(--pale);border-radius:6px;padding:0 9px;font-size:14px;font-weight:700;margin-right:6px}
+.small{font-size:14px;color:var(--sub)}
+footer{margin-top:50px;background:var(--teal);color:#fff;padding:20px 0;font-size:14px}footer a{color:#fff}
+@media(max-width:700px){.hero .w{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stage{padding:12px;border-radius:18px;margin:0 -6px}.ava{flex-basis:50px;height:50px;font-size:12px}.bub{font-size:16px;padding:10px 14px}.cards button{width:calc(50% - 6px)}.top a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kan,.ko{max-width:100%;writing-mode:vertical-rl;font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;overflow-x:auto;overflow-y:hidden;background:var(--paper);padding:14px 12px;border-radius:14px}
+.kan{font-size:0;line-height:0;height:470px}
+.kan.poem{height:auto;min-height:300px}
+.grp{display:inline-block;white-space:nowrap;vertical-align:top}
+.cl{display:inline-block;position:relative;width:60px;vertical-align:top}
+.cl>b{position:absolute;top:0;left:14px;width:28px;height:30px;font-size:25px;line-height:28px;font-weight:600;writing-mode:vertical-rl;text-align:center;letter-spacing:4px}
+.rb,.ok,.o2,.kt{position:absolute;white-space:nowrap;line-height:12px;font-weight:600;writing-mode:vertical-rl}
+.rb{top:0;left:41px;font-size:11px;color:var(--ruby)}
+.ok{left:41px;font-size:12px;color:var(--oku)}
+.o2{left:3px;top:14px;font-size:12px;color:var(--oku)}
+.kt{left:5px;bottom:0;font-size:12px;color:var(--red)}
+.cl.p{height:22px;width:60px}.cl.p>b{height:22px}
+.cl.lab{height:20px}.cl.lab>i{position:absolute;right:0;top:0;width:18px;font:700 14px/18px sans-serif;writing-mode:horizontal-tb;text-align:center;color:var(--red)}
+.cl.u::after{content:"";position:absolute;right:2px;top:0;bottom:0;width:2px;background:var(--red)}
+.cl.oki>b{opacity:.55}
+.cl.box>b{border:2px solid var(--ink);left:14px;top:1px;height:27px}.cl.box>em{position:absolute;left:14px;top:1px;width:28px;font:700 15px/27px sans-serif;text-align:center;writing-mode:horizontal-tb}
+.ko{height:auto;max-height:470px;font-size:18px;line-height:2}
+.ko p{margin:0;max-height:440px}
+.ko u{text-decoration:none;border-right:2px solid var(--red)}
+.ko .kl{font:700 13px/1 sans-serif;color:var(--red);writing-mode:horizontal-tb;display:inline-block}
+.km{font-size:.6em;vertical-align:sub;color:var(--red);font-weight:700;margin:0 1px}
+.gap{display:inline-block;width:1.2em}
+/* 縦書きの部品 */
+.vt{display:inline-block;writing-mode:vertical-rl;text-align:left;font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;font-size:19px;line-height:1.7;white-space:nowrap;letter-spacing:.04em}
+.fg{display:flex;flex-direction:row-reverse;gap:6px;align-items:flex-start;justify-content:flex-start;flex:none}
+.fg .kan{height:auto;max-height:none;padding:6px 4px;overflow:visible;flex:none;max-width:none}.fg .vt{padding-top:6px}
+.fg .cl,.tate .cl{margin-bottom:3px}
+.qb{display:flex;flex-direction:row-reverse;gap:14px;align-items:flex-start;justify-content:space-between}.qb>.opts{flex:1}
+.opts.tate{display:flex;direction:rtl;flex-wrap:wrap;gap:9px}
+.opts.tate button{direction:ltr;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:10px 9px}
+.opts.tate .ch{display:flex;flex-direction:row-reverse;gap:4px;align-items:flex-start}.opts.tate .kan{height:auto;max-height:none;overflow:visible;padding:0;background:none;max-width:none}.opts.tate .k{flex:none;width:28px}
+.w>.kan,.w>.ko{margin-left:auto}
+</style></head><body>
+<header class="top"><div class="w"><a class="t" href="#home">高認漢文 はじめから合格まで</a><a href="#home">目次</a><a href="../yondeikou_index.html">国語の一覧</a><a href="#kakomon">過去問の進み方</a></div></header>
+<main id="main"></main>
+<footer><div class="w">江原予備校　／　音声　VOICEVOX:四国めたん<br>「過去問では」の内容は、文部科学省「高等学校卒業程度認定試験」国語（令和3年度第1回〜令和7年度第2回）をもとにまとめました。</div></footer>
+<script>
+// 訓点つき漢文の記法を読み取り、読む順と書き下し文を求める
+// 字{よみ}カナ(二度目)[返り点]  {=かな}:書き下しでひらがな  {-}:置き字  〔熟語〕:ひとまとまり  <A|…>:傍線  □D:空欄  ／:改行
+(function (g) {
+  const KATA = /[ァ-ヶー]/, PUN = "、。「」『』・！？";
+  const hira = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  function parse(src) {
+    const u = []; let i = 0, line = null;
+    while (i < src.length) {
+      const ch = src[i];
+      if (ch === "<") { const j = src.indexOf("|", i); line = src.slice(i + 1, j); u.push({ t: "lab", c: line }); i = j + 1; continue; }
+      if (ch === ">") { line = null; i++; continue; }
+      if (ch === "／") { u.push({ t: "br" }); i++; continue; }
+      if (PUN.includes(ch)) { u.push({ t: "p", c: ch, u: line }); i++; continue; }
+      const o = { t: "k", c: ch, u: line }; i++;
+      if (ch === "〔") { const j = src.indexOf("〕", i); o.c = src.slice(i, j); i = j + 1; }
+      if (ch === "□") { o.box = src[i]; o.c = src[i]; i++; }
+      if (src[i] === "{") { const j = src.indexOf("}", i), r0 = src.slice(i + 1, j), r = r0.replace("!", ""); i = j + 1; if (r0 !== r) o.hide = true; if (r === "-") o.oki = true; else if (r[0] === "=") { o.r = r.slice(1); o.kana = true; } else o.r = r; }
+      let s = ""; while (i < src.length && KATA.test(src[i]) && !(src[i] === "ニ" && false)) s += src[i++]; o.o = s;
+      if (src[i] === "(") { const j = src.indexOf(")", i); o.o2 = src.slice(i + 1, j); i = j + 1; }
+      if (src[i] === "[") { const j = src.indexOf("]", i); o.k = src.slice(i + 1, j); i = j + 1; }
+      u.push(o);
+    }
+    return u;
+  }
+  function order(u) {
+    const K = u.map((x, i) => i).filter((i) => u[i].t === "k" && !u[i].oki), done = {}, out = [];
+    const kt = (i) => u[i].k || "", waits = (i) => /[レ二三中下]/.test(kt(i));
+    const prev = (i, ks) => { for (let p = K.indexOf(i) - 1; p >= 0; p--) if (!done[K[p]] && ks.some((k) => kt(K[p]).includes(k))) return K[p]; return null; };
+    const read = (i) => {
+      done[i] = 1; out.push({ i, second: !!u[i].o2 });
+      const a = kt(i); let n = null;
+      if (a.includes("一")) n = prev(i, ["二"]);
+      else if (a.includes("二")) n = prev(i, ["三"]);
+      else if (a.includes("上")) { n = prev(i, ["中", "下"]); }
+      else if (a.includes("中")) n = prev(i, ["下"]);
+      if (n !== null) read(n);
+      const p = K[K.indexOf(i) - 1]; if (p !== undefined && !done[p] && kt(p).includes("レ")) read(p);
+    };
+    K.forEach((i) => { if (waits(i)) { if (u[i].o2) out.push({ i, second: false }); } else if (!done[i]) read(i); });
+    if (Object.keys(done).length !== K.length) throw new Error("返り点が閉じていません: " + u.map((x) => x.c || "").join(""));
+    return out;
+  }
+  const piece = (x, second) => second ? hira(x.o2) : (x.kana ? x.r : x.c) + hira(x.o || "");
+  function kaki(src) {
+    const u = parse(src), od = order(u), parts = od.map((e) => piece(u[e.i], e.second));
+    return parts.join("");
+  }
+  g.Kunten = { parse, order, kaki, hira, piece };
+})(typeof window === "undefined" ? module.exports : window);
+</script>
+<script>
+// 訓点つき本文（縦書き）と選択肢の表示
+(function (g) {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 選択肢の「字[返り点]」を小さな返り点つきで表示。全角空白2つは段を分ける
+  const km = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<sub class="km">$1</sub>').replace(/　　/g, '<span class="gap"></span>').replace(/\n/g, "<br>");
+  function vtext(src, opt = {}) {
+    const u = Kunten.parse(src), bare = opt.bare || ""; let h = "", pend = "", line = "";
+    const flush = (x) => { line += `<span class="grp">${pend}${x}</span>`; pend = ""; };
+    const cells = u.map((x, i) => {
+      const ul = x.u ? " u" : "";
+      if (x.t === "br") return { br: 1 };
+      if (x.t === "lab") return { pre: 1, h: `<span class="cl lab"><i>${esc(x.c)}</i></span>` };
+      if (x.t === "p") return { p: 1, pre: "「『".includes(x.c), h: `<span class="cl p${ul}"><b>${esc(x.c)}</b></span>` };
+      const nk = x.u && bare.includes(x.u), r = nk || x.hide ? "" : (x.r || ""), o = nk ? "" : x.o, o2 = nk ? "" : (x.o2 || ""), k = nk ? "" : (x.k || "");
+      const n = [...x.c].length, top = r ? r.length * 11 + 1 : 14;
+      const hh = Math.max(n * 30 + (k ? k.length * 12 + 1 : 4), top + o.length * 12 + 3, o2 ? 16 + o2.length * 12 + (k ? k.length * 12 : 0) : 0);
+      return { h: `<span class="cl${ul}${x.box ? " box" : ""}${x.oki && !nk ? " oki" : ""}" data-i="${i}" style="height:${hh}px"><b${n > 1 ? ` style="height:${n * 30}px"` : ""}>${x.box ? "" : esc(x.c)}</b>` +
+        (x.box ? `<em>${x.box}</em>` : "") + (r ? `<span class="rb">${esc(r)}</span>` : "") + (o ? `<span class="ok" style="top:${top}px">${esc(o)}</span>` : "") + (o2 ? `<span class="o2">${esc(o2)}</span>` : "") + (k ? `<span class="kt">${esc(k)}</span>` : "") + `</span>` };
+    });
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+      if (c.br) { h += line + "<br>"; line = ""; continue; }
+      if (c.pre) { pend += c.h; continue; }
+      let x = c.h; while (cells[i + 1] && cells[i + 1].p && !cells[i + 1].pre) x += cells[++i].h;
+      flush(x);
+    }
+    return `<div class="kan ${opt.cls || ""}">${h + line}</div>`;
+  }
+  // 古文・和歌（縦書き）
+  const kobun = (t, cls = "") => `<div class="ko ${cls}">${t.split("\n").map((l) => `<p>${esc(l).replace(/&lt;([A-Z])\|/g, '<i class="kl">$1</i><u>').replace(/&gt;/g, "</u>")}</p>`).join("")}</div>`;
+  // 正解の位置を決めて選択肢を並べる
+  function arrange(q, a, b) {
+    const n = q.c.length, at = (a * 2 + b * 3 + (n === 4 ? a >> 2 : 0)) % n, rest = q.c.slice(1); rest.splice(at, 0, q.c[0]);
+    return { list: rest, ans: at };
+  }
+  // 書き下し文などを縦書きの行に分ける（読点を優先して、長い文は折る）
+  function vlines(s, max = 15) {
+    const out = []; let c = "";
+    for (const x of String(s).split(/(?<=[、。])/)) { if (c && c.length + x.length > max) { out.push(c); c = ""; } c += x; while (c.length > max + 3) { out.push(c.slice(0, max)); c = c.slice(max); } }
+    if (c) out.push(c); return out;
+  }
+  const vt = (s, max) => `<span class="vt">${vlines(s, max).map(esc).join("<br>")}</span>`;
+  // 問題文から漢文を取り出し、縦書きの図にする。q.kb:漢文、q.v:書き下し文 で直接指定もできる
+  const KJ = "[一-龥々、…]";
+  function stem(q, text) {
+    let t = text || q.q, k = q.kb || "", v = q.v || "", m;
+    if (!k && !v) {
+      if ((m = t.match(/「([^「」]*\[[^「」]*)」(?:（([^）]*[ぁ-ん][^）]*)）)?/))) { k = m[1]; v = m[2] || ""; t = t.replace(m[0], "次の漢文"); }
+      else if ((m = t.match(new RegExp(`(傍線部[Ａ-Ｄ])「(${KJ}{2,})」`)))) { k = m[2]; t = t.replace(m[0], m[1]); }
+      else if ((m = t.match(new RegExp(`「(${KJ}{4,})」`)))) { k = m[1]; t = t.replace(m[0], "次の漢文"); }
+    }
+    return { t, k, fig: k || v ? `<div class="fg">${k ? vtext(k) : ""}${v ? vt(v) : ""}</div>` : "" };
+  }
+  // 漢文・書き下し文・読む順番の選択肢は縦書き
+  const tate = (q) => q.c.some((c) => c.includes("[")) || /書き下し文|順番/.test(q.q);
+  const choice = (q, c) => { if (!tate(q)) return km(c); const kan = q.c.some((x) => x.includes("[")); return c.split("　　").map((x, i) => kan && !i ? vtext(x) : vt(x)).join(""); };
+  g.View = { esc, km, vtext, kobun, arrange, vt, stem, tate, choice };
+})(typeof window === "undefined" ? (globalThis.Kunten = require("./kunten.js").Kunten, module.exports) : window);
+</script>
+<script>
+const LESSONS = [
+{no:1,part:0,title:"漢文は「順番パズル」",sub:"レ点",site:[1],
+ past:"高認の本文には、返り点（読む順番の印）がほとんど付いています。印のとおりに読めれば、本文は読み進められます。",
+ scenes:[
+ {say:"漢文は、昔の中国の文章です。でも、中国語として読むわけではありません。順番を変えて、日本語として読みます。",show:{k:"text",h:"<b>漢文</b>＝ 昔の中国の文章<br>↓ 順番を変えるだけ<br><b>日本語</b>として読む"}},
+ {say:"たとえば「読書」。中国語では「読む」が先に来ます。日本語なら「書を読む」ですね。動きを表す字が、前に来ているのです。",v:"たとえば、どくしょ。中国語では、よむ、が先に来ます。日本語なら、しょをよむ、ですね。動きを表す字が、前に来ているのです。",show:{k:"text",h:"<span class='vt'>中国語の順　<b>読</b> → 書<br>日本語の順　書を → <b>読む</b></span>"}},
+ {say:"そこで使うのが「レ点」です。レ点が付いた字は、すぐ下の字を先に読んでから、もどって読みます。光る順番を見ていてください。",v:"そこで使うのが、れてんです。れてんが付いた字は、すぐ下の字を先に読んでから、もどって読みます。光る順番を見ていてください。",show:{k:"flow",t:"読ム[レ]書ヲ"}},
+ {say:"レ点が続いたら、下から順に、一つずつもどるだけです。「書を読まず」。本を読まない、という意味です。",v:"れてんが続いたら、下から順に、一つずつもどるだけです。しょをよまず。本を読まない、という意味です。",show:{k:"flow",t:"不{=ず}[レ]読マ[レ]書ヲ"}},
+ {say:"さあ、今度はあなたの番です。読む順番に、字をタップしてみましょう。まちがえても、何回でもやり直せます。",show:{k:"tap",t:"人不{=ず}[レ]知ラ[レ]我ヲ",m:"人は私のことを知らない。"}}
+ ],
+ sum:["漢文は、読む順番を変えて日本語として読む。","<b>レ点</b>が付いた字は、すぐ下の一字を読んでから、もどって読む。","レ点が続くときは、下から一つずつもどる。"],
+ ex:[["読ム[レ]書ヲ","書を読む","本を読む"],["不{=ず}[レ]読マ[レ]書ヲ","書を読まず","本を読まない"]],
+ qs:[
+ {q:"レ点が付いた字は、どう読みますか。",c:["すぐ下の一字を読んでから、もどって読む","付いた字を先に読んでから、下へ進む","その字は読まない","その字を二回読む"],e:"レ点は「一字だけもどる」という印です。"},
+ {q:"「見[レ]花」を読む順番はどれですか。",c:["花 → 見","見 → 花","花だけ読む","見だけ読む"],e:"「見」にレ点があるので、先に「花」を読みます。「花を見る」。"},
+ {q:"「不[レ]飲[レ]酒」を読む順番はどれですか。",c:["酒 → 飲 → 不","不 → 飲 → 酒","飲 → 酒 → 不","酒 → 不 → 飲"],e:"レ点が続いているので、下から一つずつもどります。「酒を飲まず」＝酒を飲まない。"},
+ {q:"「人登[レ]山」の書き下し文はどれですか。",c:["人山に登る","山に登る人","人登りて山","山人に登る"],e:"「人」には印がないので、そのまま先に読みます。次に「山に」→「登る」です。"}
+ ]},
+{no:2,part:0,title:"二字以上もどるときの印",sub:"一・二点",site:[2],
+ past:"令和6年度第1回と令和7年度第1回では、「正しい返り点の付け方はどれか」が問われました。レ点と一・二点だけで答えられる問題です。",
+ scenes:[
+ {say:"レ点は、一字だけもどる印でしたね。では、二字以上もどりたいときはどうするのでしょう。そこで、一、二点の出番です。",v:"れてんは、いちじだけもどる印でしたね。では、にじ以上もどりたいときはどうするのでしょう。そこで、いちにてんの出番です。",show:{k:"text",h:"一字もどる → <b>レ点</b><br>二字以上もどる → <b>一・二点</b>"}},
+ {say:"「二」が付いた字は、少し待ちます。先に進んで、「一」が付いた字まで読んだら、「二」の字にもどります。",v:"に、が付いた字は、少し待ちます。先に進んで、いち、が付いた字まで読んだら、に、の字にもどります。",show:{k:"flow",t:"読ム[二]漢文ヲ[一]"}},
+ {say:"レ点といっしょに出てくることもあります。「一」から「二」へもどって、そのあとレ点です。落ちついて、印のとおりに進めばだいじょうぶですよ。",v:"れてんといっしょに出てくることもあります。いち、から、に、へもどって、そのあと、れてんです。落ちついて、印のとおりに進めばだいじょうぶですよ。",show:{k:"flow",t:"不{=ず}[レ]見[二]白雲ヲ[一]"}},
+ {say:"「三」まであるときは、一、二、三の順にもどります。数の小さい順、と覚えましょう。",v:"さん、まであるときは、いち、に、さんの順にもどります。数の小さい順、と覚えましょう。",show:{k:"flow",t:"無シ[三]以テ至ルコト[二]千里ニ[一]"}},
+ {say:"では、タップで挑戦しましょう。まず印のない字から、上から順に読んでいくのがコツです。",show:{k:"tap",t:"我登リ[二]高山ニ[一]見ル[レ]月ヲ",m:"私は高い山に登って月を見る。"}}
+ ],
+ sum:["<b>一・二点</b>は、二字以上もどるときの印。「二」の字は待ち、「一」の字まで読んだらもどる。","「三」があれば、一 → 二 → 三の順にもどる。","印のない字は、上から順にそのまま読む。"],
+ ex:[["読ム[二]漢文ヲ[一]","漢文を読む","漢文を読む"],["不{=ず}[レ]見[二]白雲ヲ[一]","白雲を見ず","白い雲を見ない"]],
+ qs:[
+ {q:"「読[二]古書[一]」を読む順番はどれですか。",c:["古 → 書 → 読","読 → 古 → 書","書 → 古 → 読","古 → 読 → 書"],e:"「読」は二点なので待ちます。「古書を」と読んで、「読む」にもどります。"},
+ {q:"「子問[二]其名[一]」の書き下し文はどれですか。",c:["子其の名を問ふ","子問ふ其の名を","其の子名を問ふ","其の名子を問ふ"],e:"子 → 其 → 名（一点）→ 問（二点）の順です。"},
+ {kb:"折梅花",v:"梅の花を折る",q:"次のように読むには、どう返り点を付けますか。",c:["折[二]梅花[一]","折[レ]梅花","折梅[レ]花","折[一]梅花[二]"],e:"「花」まで読んでから「折」へ二字もどるので、一・二点を使います。令和6年度第1回と同じ考え方です。"},
+ {q:"「不[レ]知[二]其人[一]」で、最後に読む字はどれですか。",c:["不","知","其","人"],e:"其 → 人（一点）→ 知（二点）→ 不（レ点）。「其の人を知らず」です。"}
+ ]},
+{no:3,part:0,title:"外側の大きな印",sub:"上・下点と一レ点",site:[3,4],
+ past:"上・下点は、令和3年度第2回・令和4年度第1回・令和5年度第2回の本文に出ています。設問で直接問われたことはないので、「内側が先、外側があと」とわかれば十分です。",
+ scenes:[
+ {say:"一、二点をはさんで、もっと上までもどりたい。そんなときの印が、上下点です。内側の一、二点を先に、外側の上下点をあとに読みます。",v:"いちにてんをはさんで、もっと上までもどりたい。そんなときの印が、じょうげてんです。内側のいちにてんを先に、外側のじょうげてんをあとに読みます。",show:{k:"flow",t:"有リ[下]読ム[二]漢文ヲ[一]者[上]"}},
+ {say:"箱が二つ重なっていると思ってください。小さい箱を開け終わってから、大きい箱を開けます。これだけです。",show:{k:"text",h:"<span class='vt'><span class='boxo'>下 <span class='boxi'>二 … 一</span> … 上</span></span><br>内側（一・二）→ 外側（上・下）"}},
+ {say:"もう一つ、一とレがくっついた「一レ点」があります。先にレ点でもどって、そのあと「二」の字へもどります。",v:"もう一つ、いち、と、れ、がくっついた、いちれてんがあります。先にれてんでもどって、そのあと、に、の字へもどります。",show:{k:"flow",t:"聞ク[二]人ノ所ヲ[一レ]言フ"}},
+ {say:"少し長いですが、やってみましょう。「有る」という字は、いちばん最後です。",v:"少し長いですが、やってみましょう。ある、という字は、いちばん最後です。",show:{k:"tap",t:"有リ[下]好ム[二]良馬ヲ[一]者[上]",m:"良い馬を好む者がいた。"}},
+ {say:"おつかれさまでした。返り点は、これで全部です。ここまで来れば、高認の本文を順番どおりに追えます。",v:"おつかれさまでした。かえりてんは、これで全部です。ここまで来れば、高認の本文を順番どおりに追えます。",show:{k:"text",h:"レ点 → 一字もどる<br>一・二点 → 二字以上もどる<br>上・下点 → さらに外側"}}
+ ],
+ sum:["<b>上・下点</b>は、一・二点の外側でもどる印。内側の一・二点を先に読む。上・中・下と三つあれば、上 → 中 → 下の順。","<b>一レ点</b>は、先にレ点、次に一点の働きをする。","「有～者」は「～する者有り」（～する人がいた）。話の始まりによく出る。"],
+ ex:[["有リ[下]読ム[二]漢文ヲ[一]者[上]","漢文を読む者有り","漢文を読む人がいる"],["聞ク[二]人ノ所ヲ[一レ]言フ","人の言ふ所を聞く","人の言うことを聞く"]],
+ qs:[
+ {q:"一・二点と上・下点が両方あるとき、先に読むのはどちらですか。",c:["内側の一・二点","外側の上・下点","上から順に全部","どちらでもよい"],e:"小さい箱（一・二点）が先、大きい箱（上・下点）があとです。"},
+ {q:"「有[下]売[二]名剣[一]者[上]」の書き下し文はどれですか。",c:["名剣を売る者有り","有りて名剣を売る者","売る者名剣有り","名剣有る者を売る"],e:"名 → 剣（一）→ 売（二）→ 者（上）→ 有（下）の順です。"},
+ {q:"「知[二]師所[一レ]好」で、「師」の次に読む字はどれですか。",c:["好","所","知","もう一度「師」"],e:"「所」は一レ点。先にレ点の働きをするので、下の「好」を読みます。「師の好む所を知る」。"},
+ {kb:"楚人有～者",q:"次の形の意味に近いものはどれですか。",c:["楚の国の人で、～する者がいた","楚の国の人は、みな～する","楚の国に～はいない","楚の国の人が～を持っている"],e:"昔話の「あるところに～がいました」にあたる始まり方です。令和3年度第2回の本文もこの形で始まります。"}
+ ]},
+{no:4,part:0,title:"書き下し文のきまり",sub:"送り仮名と、読まない字",site:[11,12],
+ past:"令和6年度第1回・第2回で、書き下し文を選ぶ問題が出ました。きまりを知っていれば、選択肢をしぼれます。",
+ scenes:[
+ {say:"漢文を、読む順番どおりに日本語で書き直したものを、書き下し文といいます。右下の小さなカタカナは、ひらがなにして書きます。",v:"漢文を、読む順番どおりに日本語で書き直したものを、かきくだしぶんといいます。右下の小さなカタカナは、ひらがなにして書きます。",show:{k:"flow",t:"登ル[レ]山ニ"}},
+ {say:"漢字なのに、書き下し文ではひらがなにする字があります。「不」は「ず」、「也」は「なり」。日本語の助動詞や助詞にあたる字です。",v:"漢字なのに、かきくだしぶんではひらがなにする字があります。この字は、ず。この字は、なり。日本語の助動詞や助詞にあたる字です。カードをめくってみましょう。",show:{k:"cards",c:[["不","ず","～ない"],["也","なり","～である"],["之","の","～の（助詞のとき）"],["可","べし","～できる・～してよい"],["乎・哉","や・か","～か"],["耳","のみ","～だけだ"]]}},
+ {say:"それから、読まない字もあります。「置き字」です。「而」「於」「矣」「焉」の四つが、高認でもよく出てきます。見つけても、そっと飛ばしてだいじょうぶです。",v:"それから、読まない字もあります。おきじ、です。この四つが、高認でもよく出てきます。見つけても、そっと飛ばしてだいじょうぶです。",show:{k:"cards",c:[["而","読まない","～て・～けれども"],["於","読まない","～に・～より"],["矣","読まない","文の終わり（言い切り）"],["焉","読まない","文の終わり（言い切り）"]]}},
+ {say:"実際に見てみましょう。「良い薬は口に苦い」。もとの漢文には、読まない字が三つも入っています。",show:{k:"flow",t:"良薬ハ苦ケレドモ[二]於{-}口ニ[一]而{-}利アリ[二]於{-}病ニ[一]"}},
+ {say:"最後に一問です。「不」を書き下し文に書くとき、正しいのはどちらでしょうか。",v:"最後にいちもんです。この字を、かきくだしぶんに書くとき、正しいのはどちらでしょうか。",show:{k:"pick",q:"「不[レ]行」の書き下し文は？",c:["行かず","行か不"],e:"「不」は助動詞「ず」にあたるので、ひらがなで書きます。"}}
+ ],
+ sum:["送り仮名のカタカナは、書き下し文では<b>ひらがな</b>にする。","不（ず）・也（なり）・可（べし）・之（の）など、助動詞・助詞として読む字も<b>ひらがな</b>にする。","<b>置き字</b>（而・於・矣・焉など）は読まない。書き下し文にも書かない。ただし「而」は、文の頭で「しかして・しかるに」と読むこともある。"],
+ ex:[["良薬ハ苦ケレドモ[二]於{-}口ニ[一]而{-}利アリ[二]於{-}病ニ[一]","良薬は口に苦けれども病に利あり","良い薬は口に苦いけれども、病気には効き目がある"]],
+ qs:[
+ {q:"「不[レ]聞」の書き下し文はどれですか。",c:["聞かず","聞か不","不聞く","聞く不"],e:"「不」はひらがなの「ず」で書きます。"},
+ {q:"次のうち、置き字（読まない字）はどれですか。",c:["於","不","可","有"],e:"「於」は「～に」「～より」の働きをしますが、ふつう字そのものは読みません。"},
+ {q:"「学[二]於師[一]」の書き下し文はどれですか。",c:["師に学ぶ","師於学ぶ","学びて師に於いてす","於いて師を学ぶ"],e:"「於」は読まず、下の「師」に「に」を付けて表します。"},
+ {kb:"我楚人也",q:"次の漢文の書き下し文はどれですか。",c:["我は楚人なり","我は楚人也り","我なり楚人は","楚人は我也"],e:"文の終わりの「也」は「なり」と読み、ひらがなで書きます。「私は楚の国の人だ」。"}
+ ]},
+{no:5,part:1,title:"「～ない」を見分ける",sub:"否定",site:[12,13,14],
+ past:"「不」は、令和3年度から令和7年度までの漢文の本文のほとんどに出てきます。否定を読み落とすと、話が逆になってしまいます。",
+ scenes:[
+ {say:"「ない」の意味の字は、まず四つです。カードをめくって、読み方と意味を確かめましょう。",show:{k:"cards",c:[["不","ず","～しない"],["無","なし","～がない・いない"],["非","あらず","～ではない"],["勿","なかれ","～するな（禁止）"]]}},
+ {say:"「無礼」なら「礼無し」。礼儀がない、ということです。「無」は、下の字を先に読んでからもどります。令和6年度の本文にも出ました。",v:"これは、れいなし。礼儀がない、ということです。なし、は、下の字を先に読んでからもどります。令和六年度の本文にも出ました。",show:{k:"flow",t:"無シ[レ]礼"}},
+ {say:"「不能」は「あたはず」と読んで、できない、という意味です。「不可」は「べからず」。してはいけない、できない、という意味です。",v:"これは、あたわず、と読んで、できない、という意味です。もう一つは、べからず。してはいけない、できない、という意味です。",show:{k:"cards",c:[["不能","あたはず","～できない"],["不可","べからず","～できない・～してはいけない"],["不得","えず","～できない"]]}},
+ {say:"否定が二つ重なったら、強い「そうだ」になります。「知らない人はいない」なら、「みんな知っている」ということですね。",show:{k:"flow",t:"無シ[二]不{=ざ}ル[レ]知ラ者[一]"}},
+ {say:"「必ずしも」の「しも」が付いたら、注意しましょう。「必ず勝つとは限らない」。勝つこともある、という意味になります。",show:{k:"pick",v:"必ずしも勝たず",q:"次の文の意味は？",c:["必ず勝つとは限らない","決して勝たない"],e:"「必ずしも～ず」は「～とは限らない」。一部だけを打ち消します。令和4年度第1回の本文に「未必」（未だ必ずしも～ず）が出ました。"}}
+ ],
+ sum:["<b>不</b>（ず）・<b>無</b>（なし）・<b>非</b>（あらず）・<b>勿</b>（なかれ）","<b>不能</b>（あたはず）＝できない。<b>不可</b>（べからず）＝できない・してはいけない。","否定が二つ重なると、強い肯定になる。","<b>必ずしも～ず</b>＝必ず～とは限らない。"],
+ ex:[["無シ[二]不{=ざ}ル[レ]知ラ者[一]","知らざる者無し","知らない者はいない（みんな知っている）"],["非ズ[二]我ガ罪ニ[一]","我が罪に非ず","私の罪ではない"]],
+ qs:[
+ {q:"「非[二]吾友[一]」の意味はどれですか。",c:["私の友人ではない","私の友人がいない","私の友人になるな","私の友人を知らない"],e:"「非」は「～に非ず」＝～ではない。「吾が友に非ず」と読みます。"},
+ {q:"「勿[レ]忘」の意味はどれですか。",c:["忘れるな","忘れない","忘れられない","忘れたのではない"],e:"「勿」は禁止。「忘るること勿かれ」＝忘れるな。"},
+ {q:"「不[レ]能[レ]行」の意味はどれですか。",c:["行くことができない","行ってはいけない","行きたくない","行かないとは限らない"],e:"「不能」は「あたはず」＝できない。「行くこと能はず」。"},
+ {q:"「莫[レ]不[レ]喜」の意味はどれですか。（莫は「無」と同じ）",c:["喜ばない者はいない","喜ぶ者はいない","喜んではいけない","喜ぶとは限らない"],e:"否定が二つなので、強い肯定。「みんな喜んだ」ということです。"}
+ ]},
+{no:6,part:1,title:"二回読む、ふしぎな字",sub:"再読文字",site:[5,6,9],
+ past:"「将」が令和3年度第2回と令和5年度第2回、「未」が令和4年度第1回の本文に出ました。令和7年度第2回は「なんぞ～ざる」で始まりました。",
+ scenes:[
+ {say:"漢文には、一つの字を二回読む、ふしぎな字があります。「再読文字」といいます。一回目はそのまま、二回目はもどってから読みます。",v:"漢文には、一つの字を二回読む、ふしぎな字があります。さいどくもじ、といいます。一回目はそのまま、二回目はもどってから読みます。",show:{k:"flow",t:"未{いま}ダ(ズ)[レ]成ラ"}},
+ {say:"「未」は「いまだ～ず」。まだ～しない、という意味です。「未定」や「未来」の「未」ですね。知っている熟語と結びつけると、忘れにくくなります。",v:"この字は、いまだ、なになにず。まだ、しない、という意味です。未定や、未来の、み、ですね。知っている熟語と結びつけると、忘れにくくなります。",show:{k:"text",h:"<b>未</b>（いまだ～ず）＝まだ～しない<br>未定・未来・未成年"}},
+ {say:"次は「将」です。「まさに～んとす」と読んで、今にも～しようとする、という意味です。「将来」の「将」ですね。",v:"次は、この字です。まさに、なになにんとす、と読んで、今にも、しようとする、という意味です。将来の、しょう、ですね。",show:{k:"flow",t:"鳥将{まさ}ニ(ントス)[レ]飛バ"}},
+ {say:"よく出る再読文字は、このくらいです。全部を一度に覚えなくてもかまいません。まず「未」と「将」だけは、今日おぼえてしまいましょう。",v:"よく出るさいどくもじは、このくらいです。全部を一度に覚えなくてもかまいません。まず最初の二つだけは、今日おぼえてしまいましょう。",show:{k:"cards",c:[["未","いまだ～ず","まだ～しない"],["将・且","まさに～んとす","今にも～しようとする"],["当・応","まさに～べし","～すべきだ・きっと～だろう"],["須","すべからく～べし","ぜひ～する必要がある"],["宜","よろしく～べし","～するのがよい"],["猶","なほ～ごとし","ちょうど～のようだ"],["盍","なんぞ～ざる","どうして～しないのか"]]}},
+ {say:"では、確認しましょう。「未だ来らず」は、どんな意味でしょうか。",v:"では、確認しましょう。いまだきたらず、は、どんな意味でしょうか。",show:{k:"pick",q:"「未[レ]来」の意味は？",c:["まだ来ない","もう来ない"],e:"「未だ来らず」＝まだ来ない。これから来るかもしれません。"}}
+ ],
+ sum:["<b>再読文字</b>は、一回目はその場で、二回目は返り点でもどって読む。二回目の読みはひらがなで書く。","まず二つ。<b>未</b>（いまだ～ず）＝まだ～しない。<b>将</b>（まさに～んとす）＝今にも～しようとする。","次に、当（まさに～べし）、須（すべからく～べし）、宜（よろしく～べし）、猶（なほ～ごとし）、盍（なんぞ～ざる）。"],
+ ex:[["未{いま}ダ(ズ)[レ]成ラ","未だ成らず","まだ完成しない"],["鳥将{まさ}ニ(ントス)[レ]飛バ","鳥将に飛ばんとす","鳥が今にも飛ぼうとする"]],
+ qs:[
+ {q:"「未[レ]知」の書き下し文はどれですか。",c:["未だ知らず","未だ知るべし","未に知らんとす","知ること未し"],e:"未は「いまだ～ず」。まだ知らない、という意味です。"},
+ {q:"「将[レ]死」の意味はどれですか。",c:["今にも死のうとしている","まだ死んでいない","死ぬべきだ","死んではいけない"],e:"将は「まさに～んとす」＝今にも～しようとする。"},
+ {q:"「当[レ]学」の書き下し文はどれですか。",c:["当に学ぶべし","当に学ばんとす","当だ学ばず","当く学ぶべし"],e:"当は「まさに～べし」＝～すべきだ。「当然」の「当」です。"},
+ {q:"「なんぞ～ざる」と読む再読文字の意味はどれですか。",c:["どうして～しないのか（～すればよいのに）","まだ～しない","今にも～しようとする","ちょうど～のようだ"],e:"「盍」です。令和7年度第2回の本文では「蓋」の字で出て、「試しに見たらどうか」とすすめる文でした。"}
+ ]},
+{no:7,part:1,pk:"豈能復有美稼哉",title:"「どうして～か、いや～ない」",sub:"疑問と反語",site:[15,16],
+ past:"令和7年度第2回の問3は、この文の訳でした。「豈」を見て反語だとわかれば、正解を選べます。令和4年度第1回の傍線部にも「豈」が出ています。",
+ scenes:[
+ {say:"「知っていますか？」は、ふつうの質問です。「知っているわけがないでしょう？」は、質問の形をした打ち消しですね。漢文にも、同じ言い方があります。これが反語です。",show:{k:"text",h:"疑問：知っているか？<br>反語：知っているだろうか、<br><b>いや、知らない！</b>"}},
+ {say:"見分けるコツは、文の終わりです。「ん」や「んや」で終わっていたら、反語のことが多いです。",v:"見分けるコツは、文の終わりです。知らん、や、知らんや、のように、終わりが、ん、の音だったら、はんごのことが多いです。",show:{k:"flow",t:"豈{あ}ニ知ラン哉{=や}"}},
+ {say:"特に大事なのが「豈」です。「あに」と読みます。高認で出た「豈」は、二回とも反語でした。見つけたら「いや、～ない」を付けて訳してみましょう。",v:"特に大事なのが、この字です。あに、と読みます。高認で出たときは、二回とも反語でした。見つけたら、いや、なになにない、を付けて訳してみましょう。",show:{k:"cards",c:[["豈","あに～んや","どうして～か、いや～ない"],["何","なんぞ・なに","どうして・何を"],["安","いづくんぞ・いづくにか","どうして・どこに"],["誰・孰","たれか・いづれか","だれが・どちらが"],["如何","いかん","どうしたらよいか"]]}},
+ {say:"有名な文で試してみましょう。小さな鳥に、大きな鳥の志がわかるでしょうか。いや、わかりません。",show:{k:"flow",t:"燕雀安{いづ}クンゾ知ラン[二]鴻鵠{こうこく}之{=の}志ヲ[一]哉{=や}"}},
+ {say:"もう一つあります。「何ぞ～ざる」は「どうして～しないのか」という意味です。相手に「したらどうですか」とすすめる言い方にもなります。",v:"もう一つあります。なんぞ、なになにざる、は、どうして、しないのか、という意味です。相手に、したらどうですか、とすすめる言い方にもなります。",show:{k:"pick",v:"豈に惜しまんや",q:"次の文の意味は？",c:["どうして惜しもうか、いや惜しくない","なんと惜しいことだろう"],e:"「豈に～んや」は反語。答えは「惜しくない」です。"}}
+ ],
+ sum:["<b>反語</b>は、質問の形で強く打ち消す言い方。「どうして～か、いや～ない」。","目印は「<b>豈</b>（あに）」と、文の終わりの「<b>～ん（や）</b>」。","試験の選択肢では、「いや～ない」が省かれて「どうして～できようか」とだけ書かれることもある。"],
+ ex:[["燕雀安{いづ}クンゾ知ラン[二]鴻鵠{こうこく}之{=の}志ヲ[一]哉{=や}","燕雀安くんぞ鴻鵠の志を知らんや","小さな鳥に、どうして大きな鳥の志がわかろうか、いやわからない"]],
+ qs:[
+ {q:"「豈」の読み方はどれですか。",c:["あに","なほ","つひに","けだし"],e:"「豈に～んや」。反語の代表です。"},
+ {q:"「豈能忘[レ]之哉」（豈に能く之を忘れんや）の訳はどれですか。",c:["どうしてこれを忘れることができようか、いやできない","だれがこれを忘れたのだろうか","なんとまあ、よく忘れることだ","どうしたらこれを忘れられるだろうか"],e:"「豈に～んや」なので反語。「忘れられない」と言いたい文です。"},
+ {q:"反語の文が本当に言いたいことは、どれですか。",c:["打ち消し（～ない）","相手への質問","相手への命令","感動"],e:"質問の形をしていますが、答えは決まっています。"},
+ {q:"「何不[レ]去」（何ぞ去らざる）の意味はどれですか。",c:["どうして立ち去らないのか","どこへ立ち去るのか","何が立ち去ったのか","立ち去ってはいけない"],e:"「何ぞ～ざる」＝どうして～しないのか。令和6年度第2回の本文にも同じ形が出ました。"}
+ ]},
+{no:8,part:1,title:"「させる」「もし」「だけ」",sub:"使役・仮定・限定",site:[18,20,21],
+ past:"「令」が令和6年度第2回、「使」が令和5年度第2回に出ました（どちらも使役）。「若（もし）」は令和6年度第2回の書き下し文の問題の決め手でした。限定は令和3・4年度の本文に出ています。",
+ scenes:[
+ {say:"「だれかに、何かをさせる」。これが使役です。「使」や「令」を「しむ」と読みます。目印は、人のあとに付く「をして」です。",v:"だれかに、何かをさせる。これが使役です。使う、や、命令の、れい、の字を、しむ、と読みます。目印は、人のあとに付く、をして、です。",show:{k:"flow",t:"使{=し}ム[二]人ヲシテ問ハ[一レ]之ヲ"}},
+ {say:"だれが命令して、だれが動いたのでしょうか。ここをまちがえないことが、理由の問題を解くカギになります。",show:{k:"text",h:"<span class='vt'>王、人をして之を問はしむ</span><br><b>王</b>＝命令した人<br><b>人</b>＝実際に問うた人"}},
+ {say:"次は「もし」です。「若」や「如」を「もし」と読んで、「もし～ならば」という意味になります。「若い」とは読みません。",v:"次は、もし、です。この二つの字を、もし、と読んで、もし、なになにならば、という意味になります。わかい、とは読みません。",show:{k:"cards",c:[["若・如","もし～ば","もし～ならば"],["若・如","～のごとし","～のようだ"],["若","なんぢ","おまえ・あなた"],["苟","いやしくも～ば","かりにも～ならば"],["雖","～といへども","～だけれども・たとえ～ても"]]}},
+ {say:"最後は「だけ」です。「唯」や「惟」を「ただ」、文の終わりの「耳」を「のみ」と読みます。耳の話ではないので、びっくりしないでくださいね。",v:"最後は、だけ、です。この字を、ただ、文の終わりの、みみ、という字を、のみ、と読みます。みみの話ではないので、びっくりしないでくださいね。",show:{k:"cards",c:[["唯・惟・只","ただ～（のみ）","ただ～だけ"],["徒・特","ただ～（のみ）","ただ～だけ"],["耳・爾","のみ","～だけだ"]]}},
+ {say:"「若」は、読み方が三つもある人気者です。文の始めにあって、あとに「ば」が来たら、どの読み方でしょうか。",v:"この字は、読み方が三つもある人気者です。文の始めにあって、あとに、ば、が来たら、どの読み方でしょうか。",show:{k:"pick",v:"若し帰らば",q:"「若」の意味は？",c:["もし～ならば","おまえは"],e:"「若し～ば」は仮定。「もし帰ったら」という意味です。"}}
+ ],
+ sum:["<b>使・令</b>（しむ）＝～させる。「Aをして～しむ」＝Aに～させる。","<b>若・如</b>には「もし～ば」「～のごとし」、若にはさらに「なんぢ」の読みがある。前後で決める。","<b>唯・惟</b>（ただ）、<b>耳</b>（のみ）＝～だけ。","受身の「見・被」（る・らる）＝～される、は、10回分の漢文の本文では目立った出題がありません。形だけ知っておけば十分です。"],
+ ex:[["使{=し}ム[二]人ヲシテ問ハ[一レ]之ヲ","人をして之を問はしむ","人にこれを尋ねさせる"],["若{も}シ有ラバ[レ]過チ","若し過ち有らば","もしまちがいがあれば"]],
+ qs:[
+ {q:"「使[二]子学[一レ]書」（子をして書を学ばしむ）の意味はどれですか。",c:["子どもに書を学ばせる","子どもが書を学ぼうとする","子どもに書を学ばれる","子どもと書を学ぶ"],e:"「～をして…しむ」は使役。「～に…させる」です。"},
+ {q:"「令[二]臣守[一レ]門」で、実際に門を守るのはだれですか。",c:["臣","命令した王","門","だれも守らない"],e:"「臣をして門を守らしむ」。命令されて動くのは「臣」です。"},
+ {q:"「若有[二]賢者[一]」（若し賢者有らば）の「若」の意味はどれですか。",c:["もし～ならば","～のようだ","おまえ","若い"],e:"あとに「～ば」が来ているので仮定です。"},
+ {q:"文の終わりの「耳」の読み方と意味はどれですか。",c:["のみ・～だけだ","みみ・聞こえる","や・～か","なり・～である"],e:"「耳」は「のみ」。限定（～だけ）を表します。"}
+ ]},
+{no:9,part:1,title:"読みが問われる字",sub:"接続の字・副詞",site:[20],
+ past:"令和7年度第2回の問1は「則」の読みを選ぶ問題でした。選択肢は「かつ・あへて・つひに・むしろ・すなはち」。この回のカードで覚えられます。",
+ scenes:[
+ {say:"「すなはち」と読む字は、いくつもあります。中でも「則」は、「～ば則ち」の形で「～ならば」とつなぐ字です。高認の本文に何度も出ています。",v:"すなわち、と読む字は、いくつもあります。中でもこの字は、なになにば、すなわち、の形で、なになにならば、とつなぐ字です。高認の本文に何度も出ています。",show:{k:"cards",c:[["則","すなはち","～ならば（～ば則ち）"],["乃","すなはち","そこで・なんと"],["即","すなはち","すぐに・とりもなおさず"],["便","すなはち","すぐに・そのまま"]]}},
+ {say:"次は、話の流れを作る字です。「遂」は「つひに」。こうして、その結果、という意味です。話の結末のサインになります。",v:"次は、話の流れを作る字です。最初の字は、ついに。こうして、その結果、という意味です。話の結末のサインになります。",show:{k:"cards",c:[["遂","つひに","こうして・その結果"],["故","ゆゑに","だから"],["且","かつ","その上・そして"],["復・又・亦","また","ふたたび・その上・～も"],["嘗","かつて","以前に"],["凡","およそ","だいたい・すべて"]]}},
+ {say:"二つの字で、まとまって読むものもあります。「所以」は「ゆゑん」。理由、方法、という意味です。",v:"二つの字で、まとまって読むものもあります。これは、ゆえん。理由、方法、という意味です。",show:{k:"cards",c:[["所以","ゆゑん","理由・方法"],["於是","ここにおいて","そこで"],["是以","ここをもつて","だから・こういうわけで"],["以為","おもへらく","思うことには"]]}},
+ {say:"字の読みは、古い仮名づかいで書かれます。「すなはち」は「すなわち」、「つひに」は「ついに」と読みます。",v:"字の読みは、古い仮名づかいで書かれます。ハの字を、ワ、ヒの字を、イ、と読みます。ですから一つ目は、すなわち、二つ目は、ついに、と読みます。",show:{k:"text",h:"すな<b>は</b>ち → すな<b>わ</b>ち<br>つ<b>ひ</b>に → つ<b>い</b>に<br>い<b>は</b>く → い<b>わ</b>く"}},
+ {say:"では、本番と同じ形で一問です。「則」の読みはどれでしょうか。",v:"では、本番と同じ形でいちもんです。この字の読みはどれでしょうか。",show:{k:"pick",q:"「則」の読みは？",c:["すなはち","かつ","あへて","つひに","むしろ"],e:"「則」は「すなはち」。ほかの読みは、且（かつ）、敢（あへて）、遂（つひに）、寧（むしろ）です。"}}
+ ],
+ sum:["<b>則・乃・即・便</b>はどれも「すなはち」。「～ば則ち」＝～ならば。","<b>遂</b>（つひに）、<b>故</b>（ゆゑに）、<b>且</b>（かつ）、<b>復・又・亦</b>（また）、<b>嘗</b>（かつて）、<b>敢</b>（あへて）、<b>寧</b>（むしろ）","<b>所以</b>（ゆゑん）＝理由・方法。<b>於是</b>（ここにおいて）＝そこで。<b>是以</b>（ここをもつて）＝だから。"],
+ ex:[["温{たづ}ネテ[レ]故{ふる}キヲ而{-}知レバ[レ]新シキヲ、則{すなは}チ可{=べ}シ[二]以テ為ル[一レ]師ト","故きを温ねて新しきを知れば則ち以て師と為るべし","昔のことをよく学び、新しいことも知れば、先生となることができる"]],
+ qs:[
+ {q:"「遂」の読みはどれですか。",c:["つひに","すなはち","かつて","また","あへて"],e:"「遂に」＝こうして、その結果。話の結末でよく使われます。"},
+ {q:"「且」を「～の上に、そして」の意味で読むとき、どれですか。",c:["かつ","もし","ただ","ゆゑに","なんぞ"],e:"「且」は「かつ」。再読文字のときは「まさに～んとす」です。"},
+ {q:"「嘗」の読みはどれですか。",c:["かつて","つねに","かならず","すでに","たまたま"],e:"「嘗て」＝以前に。令和7年度第2回では「こころみに（試しに）」と読み仮名が付いて出ました。"},
+ {q:"「所以」の意味はどれですか。",c:["理由・方法","場所","以上","以前"],e:"「ゆゑん」と読みます。令和3年度第1回・令和4年度第2回の本文に出ました。"}
+ ]},
+{no:10,part:2,title:"字の意味を、熟語で考える",sub:"語句の意味の問題",site:[],
+ past:"令和6年度第2回の問1は、「過」と同じ意味の「過」をふくむ熟語を選ぶ問題でした。本文の意味は「立ち寄る・通りすぎる」なので、正解は「過客」（旅人）です。",
+ scenes:[
+ {say:"一つの漢字には、いくつも意味がありますね。「過」なら、通りすぎる、やりすぎる、あやまち、などです。どの意味かは、前後の文が教えてくれます。",v:"一つの漢字には、いくつも意味がありますね。この字なら、通りすぎる、やりすぎる、あやまち、などです。どの意味かは、前後の文が教えてくれます。",show:{k:"cards",c:[["過客","通りすぎる","旅人（通りすぎる人）"],["過激","度をこす","やりすぎ"],["過失","あやまち","失敗"]]}},
+ {say:"解き方は三つの手順です。一、送り仮名と前後から、本文での意味を決めます。二、選択肢の熟語を短い言葉に直します。三、同じものを選びます。",v:"解き方は三つの手順です。いち、おくりがなと前後から、本文での意味を決めます。に、選択肢の熟語を短い言葉に直します。さん、同じものを選びます。",show:{k:"text",h:"① 本文での意味を決める<br>② 熟語を短い言葉に直す<br>③ 同じ意味のものを選ぶ"}},
+ {say:"今の日本語と意味がちがう字もあります。「走」は「にげる」、「亡」は「にげる」、「師」は「軍隊」のことがあります。",v:"今の日本語と意味がちがう字もあります。めくって確かめてみましょう。はしる、という字が、にげる、だったり、先生の、し、が、軍隊だったりします。",show:{k:"cards",c:[["走","はしる","逃げる（逃走）"],["亡","ばうす・にぐ","逃げる（亡命）"],["師","し","軍隊（師団）"],["謝","しやす","礼を言う・ことわる"],["左右","さいう","側近・おそばの家来"],["百姓","ひやくせい","人民"],["子","し","あなた・先生"],["寡人","くわじん","王が自分を言う言葉"]]}},
+ {say:"やってみましょう。「師を起こして曹を伐つ」。この「師」は、どの熟語の「師」と同じでしょうか。",v:"やってみましょう。しをおこして、そうをうつ。このし、は、どの熟語の、し、と同じでしょうか。",show:{k:"pick",v:"師を起こして曹を伐つ",q:"この文の「師」と同じ意味の熟語は？",c:["師団","教師","医師"],e:"「伐つ」（攻める）とあるので軍隊です。先生やお医者さんでは戦えません。"}}
+ ],
+ sum:["① 本文での意味を前後から決める → ② 熟語を短い言葉に直す → ③ 同じ意味を選ぶ。","今と意味がちがう字に注意。<b>走</b>＝逃げる、<b>亡</b>＝逃げる、<b>師</b>＝軍隊、<b>左右</b>＝側近、<b>百姓</b>＝人民、<b>子</b>＝あなた。"],
+ ex:[["起コシテ[レ]師ヲ伐{う}ツ[レ]之ヲ","師を起こして之を伐つ","軍隊を出してこれを攻める"]],
+ qs:[
+ {q:"「棄[レ]甲而走」（甲を棄てて走る）の「走」と近い意味をもつ熟語はどれですか。",c:["逃走","競走","走行","滑走","力走"],e:"よろいを捨てているので、「逃げる」の意味です。"},
+ {v:"城春にして草木深し",q:"次の文の「城」の意味はどれですか。",c:["城壁で囲まれた町","大名の住むお城","砦のある山","王の部屋"],e:"中国の「城」は、壁で囲まれた町全体を指します。"},
+ {q:"「王問[二]左右[一]」の「左右」の意味はどれですか。",c:["王のそばに仕える家来","左と右の方角","近くの町","二人の兄弟"],e:"「左右」＝側近。令和3年度第1回の本文で、くり返し出てきました。"},
+ {kb:"対曰",v:"対へて曰はく",q:"次の漢文の「対」と近い意味をもつ熟語はどれですか。",c:["応対","対立","対象","反対","絶対"],e:"目上の人に「お答えして」という意味です。「応対」が近い意味です。"}
+ ]},
+{no:11,part:2,title:"返り点・書き下し文の問題を解く",sub:"消去法のコツ",site:[2,4],
+ past:"令和6年度第1回・第2回、令和7年度第1回と、3回続けて返り点か書き下し文の問題が出ました。1問3〜5点です。",
+ scenes:[
+ {say:"返り点のない文を見せられても、あわてなくてだいじょうぶです。まず、動きを表す字、つまり動詞をさがします。",show:{k:"text",h:"<span class='vt'>折 梅 花 挿 頭</span><br>動きの字は…<b>折</b>（折る）と <b>挿</b>（さす）"}},
+ {say:"次に、動詞の下を見て「何を」「何に」をさがします。「梅花を」折って、「頭に」挿す。下から上へもどれば、返り点が決まります。",v:"次に、動詞の下を見て、何を、何に、をさがします。梅のはなを、折って、頭に、さす。下から上へもどれば、かえりてんが決まります。",show:{k:"flow",t:"折リテ[二]梅花ヲ[一]挿{さしはさ}ム[レ]頭{かうべ}ニ"}},
+ {say:"書き下し文の選択肢は、句形の字で消していくのが早道です。「若」が「もし」なら、あとに「ば」があるはずです。「ば」がない選択肢は消えます。",v:"かきくだしぶんの選択肢は、くけいの字で消していくのが早道です。この字が、もし、なら、あとに、ば、があるはずです。ば、がない選択肢は消えます。",show:{k:"text",h:"<span class='vt'>若 → 「若し～<b>ば</b>」<br>未 → 「未だ～<b>ず</b>」<br>使・令 → 「～をして…<b>しむ</b>」<br>豈 → 「豈に～<b>んや</b>」</span>"}},
+ {say:"最後に、残った選択肢を訳してみて、話に合うかを確かめます。意味が通らない読み方は、正解ではありません。",show:{k:"text",h:"① 動詞をさがす<br>② 「～を・～に」は下からもどる<br>③ 句形の字で消す<br>④ 話に合うか確かめる"}},
+ {say:"では、一問やってみましょう。「頭を挙げて月を望む」と読む返り点は、どちらでしょうか。",v:"では、いちもんやってみましょう。こうべをあげて、つきをのぞむ、と読む返り点は、どちらでしょうか。",show:{k:"pick",v:"頭を挙げて月を望む",q:"このように読む返り点はどっち？",c:["挙[レ]頭望[レ]月","挙[二]頭望[一]月"],e:"「頭を→挙げて」「月を→望む」。どちらも一字もどるだけなので、レ点を二つ使います。"}}
+ ],
+ sum:["① 動詞をさがす　② 「～を・～に」は下からもどる　③ 句形の字で消す　④ 話に合うか確かめる。","一字もどるならレ点、二字以上なら一・二点。","例外：「有・無・多・少」の下に来る「人・物」は、「～有り」のように「が」の気持ちで読む。"],
+ ex:[["折リテ[二]梅花ヲ[一]挿{さしはさ}ム[レ]頭{かうべ}ニ","梅花を折りて頭に挿む","梅の花を折って頭にさす"]],
+ qs:[
+ {v:"酒を飲む",q:"次の文を漢文にしたとき、正しいのはどれですか。",c:["飲[レ]酒","酒[レ]飲","飲酒[レ]","酒飲[レ]"],e:"動詞「飲」が上、「酒」が下。一字もどるのでレ点です。"},
+ {kb:"山中有人",v:"山中に人有り",q:"次のように読む返り点はどれですか。",c:["山中有[レ]人","山[レ]中有人","山[二]中有[一]人","山中[レ]有[レ]人"],e:"「人」を先に読み、「有り」にもどります。「山中」はそのまま上から読みます。"},
+ {q:"「若不[レ]学、後必悔」の書き下し文はどれですか。",c:["若し学ばずんば、後に必ず悔いん","若き者は学ばず、後に必ず悔ゆ","若は学ばざるも、後に必ずしも悔いず","学ばざるに若かず、後に必ず悔いん","若しくは学ばずして、後の必を悔ゆ"],e:"「もし学ばなければ、あとで必ず後悔するだろう」。「若し～ば」の形と、「必ず」の意味で決まります。"},
+ {q:"「使[二]人守[一レ]之」の書き下し文はどれですか。",c:["人をして之を守らしむ","人を使ひて之に守らる","之をして人を守らしむ","使ひの人之を守るべし","人の之を守るがごとし"],e:"「使」は使役。守るのは「人」、守られるのは「之」です。"}
+ ]},
+{no:12,part:2,title:"理由・内容の問題を解く",sub:"話の流れ・指示語・読み比べ",site:[],
+ past:"10回分の漢文に関わる32問のうち、理由・内容の問題は11問、読み比べや会話文の問題は10問でした。ここが、いちばん点につながるところです。",
+ scenes:[
+ {say:"理由の問題は、暗記ではなく、話の流れで解きます。まず、本文より先に注を読みましょう。だれの話か、どんな言葉が出るかが、先にわかります。",v:"理由の問題は、暗記ではなく、話の流れで解きます。まず、本文より先に、ちゅうを読みましょう。だれの話か、どんな言葉が出るかが、先にわかります。",show:{k:"text",h:"読む順番<br>① <b>注</b>　② <b>設問</b>　③ <b>本文</b>"}},
+ {say:"本文では、人の名前にしるしを付けましょう。「だれが、だれに、何をした」。これを短く言えたら、もう半分できたようなものです。",show:{k:"text",h:"だれが ＋ だれに ＋ 何をした<br><b>重耳</b>が <b>釐負羈の村</b>を 攻めさせない<br>→ 前に親切にしてもらったから"}},
+ {say:"理由は、傍線部のすぐ近くにあることが多いです。「故に」の前、「～ば」の部分、そして会話文の中をさがしてみましょう。",v:"理由は、傍線部のすぐ近くにあることが多いです。ゆえに、の前、なになにば、の部分、そして会話文の中をさがしてみましょう。",show:{k:"cards",c:[["故","ゆゑに","前に理由がある"],["～ば","条件・理由","～すると・～なので"],["之・是","これ","直前の人や物を指す"],["遂","つひに","結末が来る"]]}},
+ {say:"選択肢は、全部合っているかを見ます。本文にないこと、人が入れかわっているもの、「すべて」「必ず」と言いすぎているものを消していきましょう。",show:{k:"text",h:"消す選択肢<br>✕ 本文にない<br>✕ 人が入れかわっている<br>✕ 言いすぎ"}},
+ {say:"二つの文章を比べる問題は、「同じところ」と「ちがうところ」を一つずつ言えれば十分です。ここまで本当によくがんばりましたね。次は類題で力だめしをしましょう。",show:{k:"text",h:"同じところ：＿＿＿<br>ちがうところ：＿＿＿<br><br>次は <b>過去問類題</b> へ！"}}
+ ],
+ sum:["注 → 設問 → 本文の順に読む。","「だれが・だれに・何をした」を短く言う。<b>之・是</b>は直前の人や物を指すことが多い。","理由は「故に」の前、「～ば」の部分、会話文の中にあることが多い。","選択肢は「本文にない」「人が入れかわっている」「言いすぎ」を消す。","漢詩は、五字なら二・三、七字なら二・二・三で区切って読む。"],
+ ex:[["其ノ人ニ有リ[レ]恩、故{ゆゑ}ニ報ユ[レ]之ニ","其の人に恩有り、故に之に報ゆ","その人に恩がある。だから、その恩に報いる"]],
+ qs:[
+ {q:"「甲贈[二]乙酒[一]。乙喜受[レ]之」（甲、乙に酒を贈る。乙喜びて之を受く）の「之」は何を指しますか。",c:["酒","甲","乙","喜び"],e:"乙が受け取ったものは「酒」です。「之」に言葉を入れて、意味が通るか確かめます。"},
+ {q:"「天寒、故不[レ]出」（天寒し、故に出でず）で、出かけなかった理由はどれですか。",c:["寒かったから","天気が良かったから","用事があったから","出るなと言われたから"],e:"「故に」の前が理由です。"},
+ {q:"理由を問う問題で、消してよい選択肢はどれですか。",c:["本文に書かれていないことが入っている","本文の言葉を言いかえている","少し長い","注の言葉が入っている"],e:"正しい選択肢は、本文の言葉を言いかえていることが多いです。長さは関係ありません。"},
+ {q:"二つの文章を比べる問題で、まずすることはどれですか。",c:["それぞれの文章の言いたいことを、一文で短く言う","難しい漢字を全部調べる","長いほうの文章だけ読む","選択肢の長さを比べる"],e:"一文で言えると、「同じところ」「ちがうところ」が見えてきます。"}
+ ]}
+];
+const PARTS=["第1部　読む順番がわかる","第2部　よく出る字と形をおぼえる","第3部　問題の解き方を身につける"];
+
+
+// 各設問の c[0] が正解。表示の順番は固定の並べかえで決める
+const SETS=[
+{no:1,title:"燕雀と鴻鵠",src:"『史記』陳渉世家",type:"令和7年度第2回の形",skill:"読み・理由・訳",time:10,
+ lead:"次の文章は、のちに秦に対して兵を挙げた陳渉の、若いころの話である。これを読んで、問1〜問3に答えよ。",
+ kan:[{t:"陳渉{ちんせふ}少{わか}キ時、嘗{かつ}テ与{=と}[レ]人傭耕{ようかう}ス。輟{や}メテ[レ]耕ヲ之{ゆ}キ[二]壟上{ろうじやう}ニ[一]、悵恨{ちやうこん}スルコト久シクシテ[レ]之ヲ曰ハク、「苟{いやし}クモ富貴ナラバ、無{な}カラント[二]相忘ルルコト[一]。」庸者{ようしや}笑ヒテ而{-}応{こた}ヘテ曰ハク、「<A|若{!なんぢ}ハ>為{な}シテ[二]庸耕ヲ[一]、何ゾ富貴ナラン也{=やと}。」<B|陳渉太息シテ>曰ハク、「嗟乎{ああ}、<C|燕雀安{いづ}クンゾ知ラン[二]鴻鵠{こうこく}之{=の}志ヲ[一]哉{=やと}>。」",
+  kd:"陳渉少き時、嘗て人と傭耕す。耕を輟めて壟上に之き、悵恨すること之を久しくして曰はく、「苟くも富貴ならば、相忘るること無からんと。」庸者笑ひて応へて曰はく、「若は庸耕を為して、何ぞ富貴ならんやと。」陳渉太息して曰はく、「嗟乎、燕雀安くんぞ鴻鵠の志を知らんやと。」"}],
+ notes:[["傭耕・庸耕","人にやとわれて畑を耕すこと。「庸者」は、やとわれて働く仲間。"],["壟上","畑の小高いところ。"],["悵恨","なげき、うらめしく思うこと。"],["苟","かりにも。もし。"],["太息","深くため息をつくこと。"],["燕雀","つばめやすずめなどの小さな鳥。"],["鴻鵠","おおとりや白鳥などの大きな鳥。"]],
+ yaku:"陳渉は若いころ、人といっしょにやとわれて畑を耕していた。耕すのをやめて畑の小高いところへ行き、長い間なげいてから言った。「もし将来、金持ちになり身分が高くなっても、おたがいに忘れないようにしよう。」仲間は笑って答えた。「おまえはやとわれて畑を耕しているのに、どうして金持ちになったり身分が高くなったりするものか。」陳渉は深くため息をついて言った。「ああ、つばめやすずめのような小さな鳥に、どうして大きな鳥の志がわかろうか。」",
+ qs:[
+ {q:"傍線部Ａ「若」の読みとして最も適当なものを選べ。",p:2,l:[8],c:["なんぢ","もし","ごとし","しく","わかし"],e:"仲間が陳渉に向かって話しかけている場面です。「若は」と主語になっているので、「なんぢ（おまえ）」と読みます。仮定の「もし」なら、あとに「～ば」が来ます。"},
+ {q:"傍線部Ｂ「陳渉太息」とあるが、陳渉がため息をついた理由として最も適当なものを選べ。",p:5,l:[12],c:["将来への大きな志を語ったのに、仲間には理解されず、笑われてしまったから。","仲間が先に金持ちになってしまい、自分だけが取り残されたと感じたから。","畑を耕す仕事がつらくて、もう続けられないと思ったから。","昔の約束を仲間が忘れていたことを知って、腹が立ったから。","自分の志が大きすぎて、かなうはずがないとあきらめたから。"],e:"直前で仲間は「笑ひて」、「どうして富貴になれようか」と答えています。直後に「小さな鳥に大きな鳥の志はわからない」と言っているので、わかってもらえなかったことをなげいています。「あきらめた」は直後の言葉と合いません。"},
+ {q:"傍線部Ｃ「燕雀安知鴻鵠之志哉」の現代語訳として最も適当なものを選べ。",p:4,l:[7],c:["小さな鳥に、どうして大きな鳥の志がわかるだろうか。","小さな鳥は、いつになれば大きな鳥の志がわかるのだろうか。","小さな鳥は、どこで大きな鳥の志を知ったのだろうか。","小さな鳥でさえ、大きな鳥の志をよく知っているのだなあ。","小さな鳥の志を、大きな鳥が知らないはずはない。"],e:"「安くんぞ～ん（や）」は反語です。「どうして～だろうか、いや～ない」。選択肢では「いや～ない」が省かれています。令和7年度第2回の問3も同じ形です。"}
+ ]},
+{no:2,title:"舟に刻みて剣を求む",src:"『呂氏春秋』察今",type:"令和6年度第2回の形",skill:"理由・語の意味・書き下し",time:10,
+ lead:"次の文章を読んで、問1〜問3に答えよ。なお、設問の都合で返り点・送り仮名を省いたところがある。",
+ kan:[{t:"楚人{そひと}ニ有リ[二]渉{わた}ル[レ]江ヲ者[一]。其ノ剣自{=よ}リ[二]舟中[一]墜{お}ツ[二]於{-}水ニ[一]。遽{には}カニ契{きざ}ミテ[二]其ノ舟ニ[一]曰ハク、「是レ吾ガ剣之{=の}所{ところ}ナリト[二]従{よ}リテ墜ツル[一]。」舟止マル、従{=よ}リ[二]其ノ所ノ[レ]契ミシ者[一]、<A|入リテ[レ]水ニ求ム[レ]之ヲ>。舟ハ已{すで}ニ<B|行ケリ>矣{-}、而{しか}ルニ剣ハ不{=ず}[レ]行カ。<C|求{!もと}ムルコト[レ]剣ヲ若{=ごと}キハ[レ]此{か}クノ、不{=ず}[二]亦{ま}タ惑{まど}ヒナラ[一]乎{=や}>。",
+  kd:"楚人に江を渉る者有り。其の剣舟中より水に墜つ。遽かに其の舟に契みて曰はく、「是れ吾が剣の従りて墜つる所なりと。」舟止まる、其の契みし所の者より、水に入りて之を求む。舟は已に行けり、而るに剣は行かず。剣を求むること此くのごときは、亦た惑ひならずや。",bare:"C"}],
+ notes:[["楚人","楚の国の人。"],["江","長江。大きな川の名。"],["遽","急いで。"],["契","刻み目を付ける。"],["惑","道理がわからず、まちがっていること。"]],
+ yaku:"楚の国の人で、長江を舟で渡る者がいた。その剣が舟の中から水に落ちた。その人は急いで舟に刻み目を付けて言った。「ここが、私の剣が落ちた場所だ。」舟が止まると、刻み目を付けたところから水に入って剣をさがした。舟はもう進んでしまったが、剣は進んでいない。こんなふうに剣をさがすのは、なんとまちがったことではないか。",
+ qs:[
+ {q:"傍線部Ａ「入水求之」とあるが、こうしても剣が見つからない理由として最も適当なものを選べ。",p:5,l:[12],c:["舟が進んだために、刻み目の下は、もう剣の落ちた場所ではなくなっているから。","剣が川の流れに運ばれて、舟よりも先へ行ってしまったから。","舟に付けた刻み目が、水にぬれて消えてしまったから。","剣が落ちてから時間がたち、水の中でさびてしまったから。","別の人が、先に水に入って剣を持っていったから。"],e:"本文の「舟は已に行けり、而るに剣は行かず」が理由です。動いたのは舟で、剣は動いていません。「だれが（何が）動いたか」を入れかえた選択肢に注意しましょう。"},
+ {q:"傍線部Ｂ「行」とあるが、ここでの意味と最も近い意味を持つ「行」を含む熟語を選べ。",p:4,l:[10],c:["進行","行為","銀行","孝行","流行"],e:"舟が「進む」の意味です。「行為」「孝行」は「おこない」、「銀行」は「店」、「流行」は「世の中に広まる」の意味です。"},
+ {q:"傍線部Ｃ「求剣若此、不亦惑乎」の書き下し文として最も適当なものを選べ。",p:5,l:[8,11],c:["剣を求むること此くのごときは、亦た惑ひならずや。","剣を求めて若此に、亦た惑はしむるか。","若し剣を此に求むれば、亦た惑ふべからず。","剣の若きを此に求むるは、惑ひも亦た無からん。","剣を求むるは此れに若かず、亦た惑はんとす。"],e:"「若此」は「此くのごとし」（このようである）。「不亦～乎」は「亦た～ずや」＝なんと～ではないか。刻み目をたよりに剣をさがす人を「まちがっている」と言う文なので、話にも合います。"}
+ ]},
+{no:3,title:"月とふるさと",src:"李白「静夜思」／『古今和歌集』",type:"令和6年度第1回の形",skill:"解釈・返り点・詩と和歌の比較",time:12,
+ lead:"次の【漢詩】と【和歌】を読んで、問1〜問4に答えよ。なお、設問の都合で返り点・送り仮名を省いたところがある。",
+ kan:[{label:"【漢詩】　静夜思　李白",poem:true,t:"牀前{しやうぜん}看{み}ル[二]月光ヲ[一]／<A|疑フラクハ是{こ}レ地上ノ霜カト>／挙{あ}ゲテ[レ]頭{かうべ}ヲ望ミ[二]山月ヲ[一]／<B|低{!た}レテ[レ]頭{!かうべ}ヲ思フ[二]故郷ヲ[一]>",
+  kd:"牀前月光を看る疑ふらくは是れ地上の霜かと頭を挙げて山月を望み頭を低れて故郷を思ふ",bare:"B"}],
+ ko:[{label:"【和歌】　唐の国で月を見て詠んだ歌　阿倍仲麻呂",t:"天の原ふりさけ見れば春日なる三笠の山に出でし月かも",src:"（『古今和歌集』による。）"}],
+ notes:[["牀前","寝台の前。"],["ふりさけ見れば","ふり仰いで遠くを見ると。"],["春日なる三笠の山","奈良の春日にある三笠山。仲麻呂が若いころを過ごした都の近くの山。"],["阿倍仲麻呂","奈良時代に、遣唐使とともに唐へ渡った留学生。日本へ帰ることができず、唐で亡くなった。"]],
+ yaku:"【漢詩】寝台の前にさしこむ月の光を見る。地面に降りた霜ではないかと思うほどだ。顔を上げて山の上の月をながめ、うつむいて、ふるさとを思う。／【和歌】広い空をふり仰いで見ると、月が出ている。あれは、ふるさとの春日にある三笠山に出た月と同じ月なのだなあ。",
+ qs:[
+ {q:"傍線部Ａ「疑是地上霜」の解釈として最も適当なものを選べ。",p:4,l:[12],c:["月の光が白く明るいので、地面に降りた霜ではないかと思われる。","霜が降りるほど寒いので、月の光も弱くなったのではないかと思われる。","地面に霜が降りたせいで、月の光が見えなくなったのではないかと思われる。","地面の霜がとけたのは、月の光のせいではないかと思われる。","月まで霜におおわれているのではないかと思われる。"],e:"前の句の「月光」を見て、「霜かと」思っています。本当に霜が降りたのではなく、光の白さのたとえです。"},
+ {q:"傍線部Ｂ「低頭思故郷」について、返り点の付け方と書き下し文との組合せとして最も適当なものを選べ。",p:4,l:[2,11],c:["低[レ]頭思[二]故郷[一]　　頭を低れて故郷を思ふ","低[二]頭思[一]故郷　　頭の思ひを低れて故郷あり","低頭思[二]故郷[一]　　低き頭の故郷を思ふ","低[レ]頭思[レ]故郷　　頭を低れて故を思ふ郷","低[二]頭思故郷[一]　　頭思の故郷を低る"],e:"前の句「頭を挙げて山月を望み」と同じ組み立てです。「頭を→低れて」は一字もどるのでレ点、「故郷を→思ふ」は二字もどるので一・二点です。"},
+ {q:"次の説明文の空欄Ｘに入るものとして最も適当なものを選べ。\n「漢詩と和歌は、どちらも（　Ｘ　）点が共通している。」",p:5,l:[12],c:["月を見て、遠く離れたふるさとを思っている","月を見て、過ぎ去った若い日をくやんでいる","月の光を、冬の寒さのたとえに使っている","月が沈むのを見て、別れた友をなつかしんでいる","月の美しさよりも、山のけわしさに心を動かされている"],e:"漢詩は「故郷を思ふ」、和歌は都の近くの三笠山を思い出しています。どちらも、遠くにいて月を見ています。"},
+ {q:"次の説明文の空欄Ｙに入るものとして最も適当なものを選べ。\n「漢詩には『故郷』とだけあるが、和歌の方は（　Ｙ　）という違いがある。」",p:5,l:[12],c:["「三笠の山」という、ふるさとの地名をあげている","「天の原」と言って、月の見えない夜を表している","「春日」と言って、季節が春であることを表している","「見れば」と言って、月を見ていないことを表している","「月かも」と言って、月を鳥にたとえている"],e:"「春日なる三笠の山」は奈良の実際の地名です。「春日」は季節ではなく地名であることに注意しましょう（注を読めばわかります）。"}
+ ]},
+{no:4,title:"夏草と春の草",src:"松尾芭蕉『おくのほそ道』／杜甫「春望」",type:"令和7年度第1回の形",skill:"古文と漢詩・解釈・返り点",time:15,
+ lead:"次の【文章】は、松尾芭蕉が平泉を訪れたときのものであり、【漢詩】は、芭蕉が思いうかべたとされる杜甫の詩である。これらを読んで、問1〜問4に答えよ。なお、設問の都合で返り点・送り仮名を省いたところがある。",
+ ko:[{label:"【文章】",t:"三代の栄耀一睡のうちにして、大門の跡は一里こなたにあり。秀衡が跡は田野になりて、金鶏山のみ形を残す。（中略）さても義臣すぐつてこの城にこもり、<A|功名一時の叢となる>。「国破れて山河あり、城春にして草青みたり」と、笠打ち敷きて、時のうつるまで涙を落とし侍りぬ。\n　夏草や兵どもが夢の跡",src:"（『おくのほそ道』による。）"}],
+ kan:[{label:"【漢詩】　春望　杜甫",poem:true,t:"国破レテ山河在リ／<B|城春ニシテ草木深シ>／感ジテ[レ]時ニ花ニモ濺{そそ}ギ[レ]涙ヲ／恨ミテ[レ]別レヲ鳥ニモ驚カス[レ]心ヲ／烽火{ほうくわ}連ナリ[二]三月ニ[一]／<C|家書抵{!あ}タル[二]万金ニ[一]>／白頭掻{か}ケバ更{さら}ニ短ク／渾{す}ベテ欲ス[レ]不{=ざ}ラント[レ]勝{た}ヘ[レ]簪{しん}ニ",
+  kd:"国破れて山河在り城春にして草木深し時に感じて花にも涙を濺ぎ別れを恨みて鳥にも心を驚かす烽火三月に連なり家書万金に抵たる白頭掻けば更に短く渾べて簪に勝へざらんと欲す",bare:"C"}],
+ notes:[["三代の栄耀","奥州藤原氏の三代にわたる栄え。"],["大門","館の正門。"],["秀衡","奥州藤原氏の三代目。"],["義臣","ここでは、源義経に従った家来たち。"],["すぐつて","えりすぐって。"],["烽火","戦いを知らせるのろし。"],["家書","家族からの手紙。"],["抵","相当する。"],["簪","冠をとめるためのピン。"]],
+ yaku:"【文章】藤原氏三代の栄えも、ひと眠りの夢のように短く消えて、館の正門の跡は一里ほど手前にある。秀衡の館の跡は田や野原になって、金鶏山だけが昔の形を残している。……それにしても、選ばれた忠義の家来たちがこの城に立てこもって戦ったが、その手柄も一時のことで、今は草むらになっている。「国が滅びても山や河は残り、町には春が来て草が青々としている」という詩を思い出し、笠を敷いて腰を下ろし、時がたつのも忘れて涙を流した。夏草が茂っている。ここは昔、武士たちが戦った、夢の跡なのだ。／【漢詩】都は破壊されたが、山や河は昔のままにある。町には春が来て、草や木が深く茂っている。この時代を思うと、花を見ても涙を流し、家族との別れをうらんでは、鳥の声にも心を痛める。戦いののろしは何か月も続き、家族からの手紙は万金に相当するほど貴重だ。白髪の頭をかくと、髪はいっそう短く少なくなり、まったく冠のピンもさせなくなりそうだ。",
+ qs:[
+ {q:"傍線部Ａ「功名一時の叢となる」の説明として最も適当なものを選べ。",p:4,l:[12],c:["家来たちの手柄もひとときのことで、戦いの跡は今では草むらになっているということ。","家来たちの手柄をたたえるために、人々が草木を植えて守ってきたということ。","家来たちが草むらに身をかくして戦い、手柄を立てたということ。","家来たちの手柄が、草のように今も広く伝わり続けているということ。","家来たちが戦いをやめて、田畑を耕す暮らしに入ったということ。"],e:"「一時の」がポイント。人の手柄は短く消え、草だけが残っている、という感慨です。最後の句「夏草や兵どもが夢の跡」と同じ内容です。"},
+ {q:"傍線部Ｂ「城春草木深」の解釈として最も適当なものを選べ。",p:4,l:[10],c:["町には春が来て、草や木が深く茂っている。","お城の庭には春の草木が美しく植えられている。","城の跡は春になっても草木が生えず、荒れている。","春になると、町の人々は草木の深い山へ出かけていく。","城の中では、春の草木の手入れが続けられている。"],e:"「城」は、城壁で囲まれた町のこと。人の世は荒れても、自然は変わらず春をむかえている、という対比です。"},
+ {q:"傍線部Ｃ「家書抵万金」について、「家族からの手紙は万金に相当する」という解釈になるように返り点を付けたものとして最も適当なものを選べ。",p:3,l:[2,11],c:["家書抵[二]万金[一]","家[レ]書抵[二]万金[一]","家書[レ]抵[二]万金[一]","家[二]書抵[一]万金","家書抵[レ]万金"],e:"「家書」は、上から続けて読む熟語なので印はいりません。「万金に」まで読んでから「抵たる」へ二字もどるので、一・二点です。"},
+ {q:"【文章】と【漢詩】の説明として最も適当なものを選べ。",p:5,l:[12],c:["どちらも、変わらない自然と、移り変わる人の世とを比べて、涙を流す思いを述べている。","どちらも、戦いに勝った人々の手柄を、自然の美しさにたとえてほめたたえている。","【文章】は今まさに続いている戦いをなげき、【漢詩】は遠い昔の戦いをなつかしんでいる。","【文章】は家族からの手紙を待つつらさを、【漢詩】は旅の楽しさを述べている。","【文章】は草木の生命力を喜び、【漢詩】は春がなかなか来ないことを悲しんでいる。"],e:"文章は「涙を落とし侍りぬ」、漢詩は「花にも涙を濺ぎ」。どちらも自然と人の世の対比です。「【文章】は今まさに続いている戦いを…」の選択肢は、今と昔が入れかわっています。"}
+ ]},
+{no:5,title:"続ける力",src:"『徒然草』第百五十段／『荀子』勧学",type:"令和5年度の形",skill:"内容・空欄・話合い",time:18,
+ lead:"次の【文章Ⅰ】【文章Ⅱ】を読んで、問1〜問5に答えよ。なお、空欄には読み仮名・送り仮名を付けていない。",
+ ko:[{label:"【文章Ⅰ】",t:"能をつかんとする人、「よくせざらんほどは、なまじひに人に知られじ。うちうちよく習ひ得てさし出でたらんこそ、いと心にくからめ」と常に言ふめれど、<A|かく言ふ人、一芸も習ひ得ることなし>。いまだ堅固かたほなるより、上手の中に交じりて、毀り笑はるるにも恥ぢず、つれなく過ぎて嗜む人、天性その骨なけれども、道になづまず、濫りにせずして年を送れば、堪能の嗜まざるよりは、終に上手の位に至り、徳たけ、人に許されて、双なき名を得ることなり。",src:"（『徒然草』による。）"}],
+ kan:[{label:"【文章Ⅱ】",t:"不{=ざ}レバ[レ]積マ[二]蹞歩{きほ}ヲ[一]、無シ[三]以テ至ルコト[二]千里ニ[一]。不{=ざ}レバ[レ]積マ[二]小流ヲ[一]、無シ[三]以テ成スコト[二]江海ヲ[一]。騏驥{きき}モ一躍ニシテ、不{=ず}[レ]能{あた}ハ[二]十歩ナルコト[一]。<B|駑馬{どば}モ十駕{じふが}スレバ、功ハ在リ[レ]不{=ざ}ルニ[レ]舎{す}テ>。鍥{きざ}ミテ而{-}舎ツレバ[レ]之ヲ、朽木{きうぼく}モ□C{=!ず}[レ]折レ。鍥ミテ而{-}不{=ざ}レバ[レ]舎テ、金石モ□D{=!べし}[レ]鏤{ちりば}ム。",src:"（『荀子』による。）",
+  kd:"蹞歩を積まざれば、以て千里に至ること無し。小流を積まざれば、以て江海を成すこと無し。騏驥も一躍にして、十歩なること能はず。駑馬も十駕すれば、功は舎てざるに在り。鍥みて之を舎つれば、朽木も折れず。鍥みて舎てざれば、金石も鏤むべし。"}],
+ notes:[["能をつかんとする人","芸能を身に付けようとする人。"],["心にくからめ","おくゆかしく、立派に見えるだろう。"],["堅固かたほなる","まったく未熟である。"],["つれなく過ぎて","平気でおし通して。"],["骨","生まれつきの才能。"],["なづまず","とどこおらず。"],["堪能の嗜まざる","才能があっても、努力しない人。"],["蹞歩","半歩。わずかな歩み。"],["騏驥","一日に千里を走るという名馬。"],["駑馬","足のおそい馬。"],["十駕","馬車で十日間走ること。"],["功","成果。"],["舎","やめる。途中で投げ出す。"],["鍥・鏤","どちらも、刻む、彫るという意味。"]],
+ yaku:"【文章Ⅰ】芸を身に付けようとする人は、「うまくできないうちは、うっかり人に知られないようにしよう。こっそりよく練習して、できるようになってから人前に出るのが、たいそうおくゆかしいだろう」といつも言うようだが、こう言う人は、一つの芸も身に付くことがない。まだまったく未熟なうちから、上手な人の中にまじって、悪く言われ笑われても恥ずかしがらず、平気で続けて努力する人は、生まれつきの才能がなくても、とどこおらず、自分勝手にせずに年月を過ごせば、才能があっても努力しない人よりは、最後には名人の位にのぼり、人格も高まり、人に認められて、並ぶ者のない評判を得るのである。／【文章Ⅱ】わずかな歩みを積み重ねなければ、千里の遠くまで行くことはできない。小さな流れを集めなければ、大きな川や海にはならない。名馬でも、ひととびで十歩の距離を進むことはできない。足のおそい馬でも、十日間走れば名馬に追いつく。成果は、途中でやめないことにある。刻みかけてやめれば、くさった木でも折れない。刻み続けてやめなければ、金属や石でも彫ることができる。",
+ qs:[
+ {q:"傍線部Ａ「かく言ふ人、一芸も習ひ得ることなし」とあるが、「かく言ふ人」の説明として最も適当なものを選べ。",p:5,l:[12],c:["うまくなるまでは人に知られず、こっそり練習しようと考える人。","人に笑われても気にせず、上手な人にまじって練習する人。","生まれつきの才能があるので、練習しなくてもよいと考える人。","一つの芸だけでなく、多くの芸を同時に習おうとする人。","上手な人の芸をほめるだけで、自分では習おうとしない人。"],e:"「かく（このように）」は、直前の「　」の中を指します。「よくせざらんほどは…人に知られじ」＝できないうちは知られたくない、という人です。「人に笑われても気にせず…」は、あとに出てくる「上達する人」の説明です。"},
+ {q:"傍線部Ｂ「駑馬十駕、功在不舎」の説明として最も適当なものを選べ。",p:5,l:[12],c:["足のおそい馬でも走り続ければ遠くへ行けるように、成果はやめずに続けることから生まれるということ。","足のおそい馬は十日走っても遠くへ行けないので、早くあきらめたほうがよいということ。","名馬も十日間休まずに走ると力がつきるので、休むことが大切だということ。","足のおそい馬を十頭集めれば、一頭の名馬と同じ働きができるということ。","成果を出すためには、古い道具を捨てて新しくする必要があるということ。"],e:"注の「舎＝やめる」がカギです。「不舎」は「やめない」。ものを捨てる話ではありません。"},
+ {q:"空欄Ｃ・Ｄに入る漢字の組合せとして最も適当なものを選べ。",p:5,l:[4,12],c:["Ｃ　不　　Ｄ　可","Ｃ　可　　Ｄ　不","Ｃ　不　　Ｄ　不","Ｃ　可　　Ｄ　可","Ｃ　必　　Ｄ　無"],e:"二つの文は対になっています。「やめれば、くさった木でも折れ（ない）」「やめなければ、金属や石でも彫ることが（できる）」。Ｃは打ち消しの「不（ず）」、Ｄは「可（べし）」です。"},
+ {q:"次は【文章Ⅰ】【文章Ⅱ】を読んだ生徒の話合いである。空欄Ｘに入るものとして最も適当なものを選べ。\n青木さん「どちらの文章も、上達について述べているね。」\n今井さん「うん。どちらも、（　Ｘ　）という点が共通しているよ。」",p:5,l:[12],c:["才能のあるなしよりも、努力を続けることが大切だ","才能のある人には、努力してもかなわない","努力している姿は、人に見せないほうがよい","短い時間に集中して、一気に進むことが大切だ","上手な人をまねるより、自分のやり方を作るべきだ"],e:"文章Ⅰは「天性その骨なけれども（才能がなくても）…上手の位に至り」、文章Ⅱは「駑馬も十駕すれば」。どちらも、才能より続けることを重んじています。"},
+ {q:"話合いの続きを読んで、空欄Ｙに入るものとして最も適当なものを選べ。\n上田さん「でも、ちがうところもあるよ。【文章Ⅰ】だけが、（　Ｙ　）と述べているね。」",p:5,l:[12],c:["未熟なうちから、上手な人の中に入って習うのがよい","小さな積み重ねが、大きな成果になる","途中でやめると、簡単なこともできない","生まれつきの力の差は、努力でうめられる","何事も、名馬のように速く進むのがよい"],e:"「いまだ堅固かたほなるより、上手の中に交じりて」は文章Ⅰだけの内容です。「積み重ね」「途中でやめる」は文章Ⅱの内容、「努力でうめられる」は両方に共通します。"}
+ ]},
+{no:6,title:"安心したときが危ない",src:"『徒然草』第百九段／『易経』繫辞下",type:"令和3・4年度の形",skill:"理由・内容・話合い",time:18,
+ lead:"次のⅠ・Ⅱの文章を読んで、問1〜問5に答えよ。",
+ ko:[{label:"Ⅰ",t:"高名の木登りといひし男、人をおきてて、高き木に登せて梢を切らせしに、いと危ふく見えしほどは言ふこともなくて、降るるときに、軒長ばかりになりて、<A|「過ちすな。心して降りよ」>と言葉をかけ侍りしを、「かばかりになりては、飛び降るとも降りなん。いかにかく言ふぞ」と申し侍りしかば、「そのことに候ふ。目くるめき、枝危ふきほどは、おのれが恐れ侍れば申さず。過ちは、やすき所になりて、必ずつかまつることに候ふ」と言ふ。あやしき下臈なれども、聖人の戒めにかなへり。",src:"（『徒然草』による。）"}],
+ kan:[{label:"Ⅱ",t:"子曰ハク、「危{あや}フキ者ハ、安ンズル[二]其ノ位ニ[一]者也{=なり}。亡{ほろ}ブル者ハ、保ツ[二]其ノ存ヲ[一]者也{=なり}。乱ルル者ハ、有{たも}ツ[二]其ノ治ヲ[一]者也{=なり}。是ノ故ニ君子ハ<B|安{やす}クシテ而{-}不{=ず}[レ]忘レ[レ]危フキヲ>、存シテ而{-}不{=ず}[レ]忘レ[レ]亡ブルヲ、治マリテ而{-}不{=ず}[レ]忘レ[レ]乱ルルヲ。<C|是{!ここ}ヲ以{!もつ}テ>身安クシテ而{-}国家可{=べ}キ[レ]保ツ也{=なりと}。」",src:"（『易経』による。）",
+  kd:"子曰はく、「危ふき者は、其の位に安んずる者なり。亡ぶる者は、其の存を保つ者なり。乱るる者は、其の治を有つ者なり。是の故に君子は安くして危ふきを忘れず、存して亡ぶるを忘れず、治まりて乱るるを忘れず。是を以て身安くして国家保つべきなりと。」",bare:"C"}],
+ notes:[["高名の木登り","木登りの名人。"],["おきてて","指図して。"],["軒長","家の軒の高さ。"],["目くるめき","目がくらみ。"],["あやしき下臈","身分の低い者。"],["子","先生。ここでは孔子。"],["安んずる","安心しきる。"],["保其存・有其治","今の安全や平和が、いつまでも続くと思いこむこと。"],["君子","立派な人。"]],
+ yaku:"Ⅰ 木登りの名人といわれた男が、人に指図して、高い木に登らせて枝先を切らせたとき、とても危なく見えた間は何も言わずに、降りてくるときに、軒の高さくらいになってから、「失敗するな。気をつけて降りよ」と言葉をかけました。私が「これくらいの高さなら、飛び降りても降りられるだろう。どうしてそう言うのか」と申しましたところ、「そのことでございます。目がくらみ、枝が危ない間は、本人が恐れて用心していますから、何も申しません。失敗は、簡単なところになってから、必ずしてしまうものでございます」と言う。身分の低い者だが、その言葉は聖人の教えに合っている。／Ⅱ 先生が言われた。「危険になるのは、今の地位に安心しきっている者である。滅びるのは、今の安全がずっと続くと思っている者である。乱れるのは、今の平和がずっと続くと思っている者である。だから立派な人は、安全なときにも危険を忘れず、無事なときにも滅びることを忘れず、世の中が治まっていても乱れることを忘れない。こういうわけで、自分の身は安全で、国家も保つことができるのである。」",
+ qs:[
+ {q:"傍線部Ａ「過ちすな。心して降りよ」とあるが、低い所まで降りてから声をかけた理由として最も適当なものを選べ。",p:5,l:[12],c:["高い所では本人が用心しているが、安全に見える所では気がゆるんで失敗しやすいから。","高い所にいるときは、声をかけても遠くて聞こえないから。","低い所の枝は細く、高い所の枝よりも折れやすいから。","高い所で声をかけると、名人としての面目がつぶれるから。","低い所まで降りると、飛び降りようとする人が必ずいるから。"],e:"名人の答え「おのれが恐れ侍れば申さず。過ちは、やすき所になりて、必ずつかまつる」が理由です。"},
+ {q:"傍線部Ｂ「安而不忘危」の内容として最も適当なものを選べ。",p:5,l:[5,12],c:["安全なときでも、危険が起こるかもしれないことを忘れない。","安全になったら、危なかったときのことは忘れるのがよい。","危険なときでも、いつか安全になると信じている。","安い物を買うときは、危険な物でないかを確かめる。","安全な所にいる人は、危険な所にいる人を忘れてしまう。"],e:"「安くして危ふきを忘れず」。「不」の打ち消しを見落とさないこと。「安」は「やすらか・安全」の意味で、値段の話ではありません。"},
+ {q:"傍線部Ｃ「是以」の読みと意味の組合せとして最も適当なものを選べ。",p:5,l:[9],c:["ここをもつて ― こういうわけで","これをもつて ― この道具を使って","ここにおいて ― この場所で","これよりさき ― これより前に","これならば ― もしこうであれば"],e:"「是を以て」と読み、前の内容を受けて「だから・こういうわけで」と続けます。「於是（ここにおいて）」＝そこで、と区別しましょう。"},
+ {q:"次は、Ⅰ・Ⅱを読んだ生徒の話合いである。空欄Ｘに入るものとして最も適当なものを選べ。\n佐々木さん「Ⅰに『聖人の戒めにかなへり』とあるね。どういうことだろう。」\n鈴木さん「木登りの名人の言葉が、Ⅱの（　Ｘ　）という教えと同じだということだよ。」",p:5,l:[12],c:["安全だと思うときこそ、気をゆるめてはいけない","身分の高い人の言うことには、従わなければならない","危ないことには、はじめから近づかないほうがよい","人の失敗を見て、自分の行いを直すべきだ","国を治めるには、身分の低い者の意見を聞くべきだ"],e:"Ⅰは「やすき所」での失敗、Ⅱは「安くして危ふきを忘れず」。安全に見えるときほど用心せよ、という点が同じです。"},
+ {q:"話合いの続きを読んで、空欄Ｙに入るものとして最も適当なものを選べ。\n高橋さん「でも、話の広がりはちがうよ。Ⅰは木登りという身近な仕事の話だけれど、Ⅱは（　Ｙ　）について述べているね。」",p:5,l:[12],c:["自分の身と国家を、安全に保つこと","戦いに勝って、領土を広げること","若者を育てて、よい仕事に就かせること","お金をためて、暮らしを豊かにすること","学問を修めて、名を残すこと"],e:"Ⅱの最後の「身安くして国家保つべきなり」が根拠です。まとめの文は、文章の終わりにあることが多いです。"}
+ ]},
+{no:7,title:"子どもとの約束",src:"『韓非子』外儲説左上",type:"令和3年度第2回の形",skill:"指示語・訳・理由・読み",time:15,
+ lead:"次の文章は、孔子の弟子である曽子とその家族の話である。これを読んで、問1〜問4に答えよ。",
+ kan:[{t:"曽子{そうし}之{=の}妻之{ゆ}ク[レ]市ニ。其ノ子随{したが}ヒテ[レ]之ニ而{-}泣ク。其ノ母曰ハク、「女{なんぢ}還{かへ}レ。〔顧反〕{かへ}リテ為{ため}ニ[レ]女ノ殺サント[レ]彘{てい}ヲ。」妻適{ゆ}キテ[レ]市ニ来{きた}ル。曽子欲ス[二]捕ヘテ[レ]彘ヲ殺サント[一レ]之ヲ。妻止メテ[レ]之ヲ曰ハク、「<A|特{た}ダ与{=と}[二]嬰児{えいじ}[一]戯{たはむ}レシ耳{=のみと}>。」曽子曰ハク、「嬰児ハ非ザル[二]与{とも}ニ戯ルルモノニ[一]也{=なり}。嬰児ハ非ザル[レ]有ルニ[レ]知也{=なり}。待チテ[二]父母ヲ[一]而{-}学ブ者也{=なり}。聴ク[二]父母之{=の}教ヘヲ[一]。今子欺クハ[レ]<B|之ヲ>、是レ教フル[二]子ニ欺クヲ[一]也{=なり}。母欺キ[レ]子ヲ、子而{-}不{=ざ}ルハ[レ]信ゼ[二]其ノ母ヲ[一]、非ザル[二]以テ成スニ[一レ]教ヘヲ也{=なりと}。」<C|遂{!つひ}ニ><D|烹{に}ル[レ]彘ヲ>也{=なり}。",
+  kd:"曽子の妻市に之く。其の子之に随ひて泣く。其の母曰はく、「女還れ。顧反りて女の為に彘を殺さんと。」妻市に適きて来る。曽子彘を捕へて之を殺さんと欲す。妻之を止めて曰はく、「特だ嬰児と戯れしのみと。」曽子曰はく、「嬰児は与に戯るるものに非ざるなり。嬰児は知有るに非ざるなり。父母を待ちて学ぶ者なり。父母の教へを聴く。今子之を欺くは、是れ子に欺くを教ふるなり。母子を欺き、子其の母を信ぜざるは、以て教へを成すに非ざるなりと。」遂に彘を烹るなり。"}],
+ notes:[["之市・適市","どちらも、市場へ行くこと。"],["女","おまえ。"],["顧反","帰ってくる。"],["彘","豚。当時はごちそうだった。"],["嬰児","幼い子ども。"],["戯","冗談を言う。"],["知","知恵。"],["子（今子欺之）","あなた。曽子が妻に呼びかけた言葉。"]],
+ yaku:"曽子の妻が市場へ行こうとした。その子があとについてきて泣いた。母は言った。「おまえは帰りなさい。帰ってきたら、おまえのために豚を料理してあげるから。」妻が市場から帰ってきた。曽子は豚を捕まえて殺そうとした。妻は曽子を止めて言った。「ただ子どもに冗談を言っただけです。」曽子は言った。「幼い子は、冗談を言う相手ではない。幼い子には、まだ知恵がない。父母を手本にして学ぶものだ。父母の教えを聞いているのだ。今、あなたがこの子をだますのは、子どもに、人をだますことを教えているのだ。母が子をだまし、子が母を信じなくなっては、教育にはならない。」こうして、豚を煮て食べさせた。",
+ qs:[
+ {q:"傍線部Ａ「特与嬰児戯耳」の現代語訳として最も適当なものを選べ。",p:5,l:[8],c:["ただ、幼い子に冗談を言っただけです。","特別に、幼い子と遊んでやりたいのです。","幼い子は、冗談を聞きたがるものです。","幼い子の耳に、冗談が聞こえたのです。","どうして幼い子に冗談を言ったのでしょうか。"],e:"「特だ～のみ（耳）」は限定。「ただ～だけだ」。文の終わりの「耳」は体の耳ではありません。"},
+ {q:"傍線部Ｂ「之」が指すものとして最も適当なものを選べ。",p:5,l:[12],c:["子ども","曽子","曽子の妻","豚","市場"],e:"「今子之を欺く」＝今、あなた（妻）が「之」をだます。だまされるのは「子ども」です。「之」に言葉を入れて、意味が通るか確かめましょう。"},
+ {q:"傍線部Ｃ「遂」の読みとして最も適当なものを選べ。",p:2,l:[9],c:["つひに","すなはち","かつて","なんぞ","ただ"],e:"「遂に」＝こうして、その結果。話の結末を示す字です。"},
+ {q:"傍線部Ｄ「烹彘」とあるが、曽子がこうした理由として最も適当なものを選べ。",p:5,l:[12],c:["親がうそをつけば、子どもに人をだますことを教えることになると考えたから。","子どもが泣きやまないので、好きな食べ物を与えようと考えたから。","妻が市場で豚を売ろうとしていたので、その前に食べようと考えたから。","子どもに、動物の命の大切さを教えようと考えたから。","妻の料理の腕を、子どもに見せてやろうと考えたから。"],e:"曽子の会話文「子に欺くを教ふるなり」「其の母を信ぜざるは、以て教へを成すに非ざるなり」が理由です。理由は会話文の中にあることが多いです。"}
+ ]},
+{no:8,title:"竜の好きな人",src:"『新序』雑事",type:"仕上げ（いろいろな形）",skill:"語の意味・返り点・内容",time:12,
+ lead:"次の文章を読んで、問1〜問4に答えよ。なお、設問の都合で返り点・送り仮名を省いたところがある。",
+ kan:[{t:"葉公子高{せふこうしかう}好ム[レ]竜ヲ。鉤{こう}ニ以テ写シ[レ]竜ヲ、鑿{さく}ニ以テ写シ[レ]竜ヲ、屋室ノ彫文ニ以テ写ス[レ]竜ヲ。於イテ[レ]是{ここ}ニ天竜聞キテ而{-}下リ[レ]之ニ、窺{うかが}ヒ[二]頭ヲ於{-}牖{まど}ニ[一]、施{ひ}ク[二]尾ヲ於{-}堂ニ[一]。葉公見[レ]之ヲ、棄テテ而{-}還{かへ}リ<A|走リ>、失ヒ[二]其ノ魂魄{こんぱく}ヲ[一]、<B|五色無シ[レ]主>。是{こ}レ<C|葉公ハ非{!あら}ザル[レ]好ムニ[レ]竜ヲ也{=!なり}>。好ム[二]夫{か}ノ似テ[レ]竜ニ而{-}非ザル[レ]竜ニ者ヲ[一]也{=なり}。",
+  kd:"葉公子高竜を好む。鉤に以て竜を写し、鑿に以て竜を写し、屋室の彫文に以て竜を写す。是に於いて天竜聞きて之に下り、頭を牖に窺ひ、尾を堂に施く。葉公之を見、棄てて還り走り、其の魂魄を失ひ、五色主無し。是れ葉公は竜を好むに非ざるなり。夫の竜に似て竜に非ざる者を好むなり。",bare:"C"}],
+ notes:[["葉公子高","人名。葉という地方の長官。"],["鉤・鑿","帯の留め金と、のみ（道具）。ここでは、身の回りの道具。"],["写","えがく。"],["屋室彫文","家の中の、彫り物の飾り。"],["牖","窓。"],["堂","広間。"],["魂魄","たましい。"],["五色","顔色。"],["夫","あの。"]],
+ yaku:"葉公子高は竜が好きだった。帯の留め金にも竜をえがき、道具にも竜をえがき、家の中の彫り物にも竜をえがいていた。そこで、天の竜がこれを聞いて下りてきて、窓から頭を入れてのぞき、広間に尾を引いた。葉公はこれを見ると、何もかも捨てて逃げ出し、たましいがぬけたようになって、顔色を失った。葉公は、本当に竜が好きだったのではない。あの、竜に似ていて竜ではないものが好きだったのだ。",
+ qs:[
+ {q:"傍線部Ａ「走」とあるが、ここでの意味と最も近い意味を持つ「走」を含む熟語を選べ。",p:4,l:[10],c:["逃走","競走","走者","走行","助走"],e:"本物の竜を見てこわくなった場面なので、「逃げる」の意味です。漢文の「走」は「逃げる」の意味で使われることがよくあります。"},
+ {q:"傍線部Ｂ「五色無主」とあるが、葉公がこうなった理由として最も適当なものを選べ。",p:5,l:[12],c:["本物の竜が家に現れて、恐ろしくなったから。","大切にしていた竜の飾りを、こわされたから。","竜の絵がうまく描けず、がっかりしたから。","天の竜に会えて、うれしさのあまり泣いたから。","竜の飾りにお金を使いすぎて、困っていたから。"],e:"直前の「之を見（＝本物の竜を見て）、棄てて還り走り」からわかります。「五色主無し」は、顔色を失ったということです。"},
+ {q:"傍線部Ｃ「葉公非好竜也」について、返り点の付け方と書き下し文との組合せとして最も適当なものを選べ。",p:4,l:[5,11],c:["葉公非[レ]好[レ]竜也　　葉公は竜を好むに非ざるなり","葉公非[レ]好竜也　　葉公は好むに非ずして竜なり","葉公非[二]好竜[一]也　　葉公は好き竜に非ざるなり","葉公非好[レ]竜也　　葉公は非にして竜を好むなり","葉[レ]公非[レ]好竜也　　公の葉は好むに非ざる竜なり"],e:"竜（を）→ 好む → 非ず、と下から一字ずつもどるので、レ点が二つ続きます。「非」は「～に非ず」と読みます。次の文の「竜に非ざる者を好むなり」とも合います。"},
+ {q:"この話からわかることとして最も適当なものを選べ。",p:5,l:[12],c:["好きだと言っていても、うわべだけで、本物を求めてはいないことがある。","好きなものを集め続ければ、いつか本物に出会えて幸せになれる。","恐ろしいものにも、勇気を出して立ち向かうべきである。","好きなものにお金をかけすぎると、大切なものを失ってしまう。","本物とにせものを見分けるには、長い経験が必要である。"],e:"最後の一文「竜に似て竜に非ざる者を好むなり」がまとめです。葉公が好きだったのは、本物の竜ではなく、竜の形をした飾りでした。"}
+ ]}
+];
+// 本物の過去問：漢文に関わる設問（正解と配点は文部科学省の解答・配点表による）
+const PAST=[
+{ex:"令和7年度第2回",id:"R7-2",dai:"大問4",src:"『古文真宝』",st:1,story:"豊かな人の田と、貧しい家の田を比べる話",q:[[23,5,2,"読み","「則」の読み",9,"「～ば則ち」の形。カードで覚えた字です。"],[24,2,5,"理由","豊かな人の作物がいつも良い理由","12","傍線部の「故に」の前を読む。田を休ませること、時期を守ることの二つがそろった選択肢を選ぶ。"],[25,3,4,"訳","「豈能復有美稼哉」の訳",7,"「豈」は反語。「どうして～できようか」。"]]},
+{ex:"令和6年度第2回",id:"R6-2",dai:"大問4",src:"『淮南子』",st:2,story:"亡命中の重耳に親切にした人の話",q:[[22,5,4,"語の意味","「過」と同じ意味の熟語",10,"送り仮名は「よぎる」。立ち寄る、通りすぎるの意味。"],[23,2,5,"書き下し","「若以相夫子反晋国…」の書き下し文",11,"「若し」には「～ば」が続く。まずこれで消去する。"],[24,1,5,"理由","釐負羈の村に軍を入れなかった理由",12,"前に食べ物と宝玉をくれた人だから。だれが何をしたかを整理する。"]]},
+{ex:"令和6年度第1回",id:"R6-1",dai:"大問2 問4",src:"『和漢朗詠集』と和歌",st:3,story:"梅の花と雪をうたう詩と和歌",q:[[7,3,4,"訳","「千年之翠満手」の解釈",12,"「翠」は緑、「満手」は手に満ちる。一字ずつ言葉に直す。"],[8,2,4,"返り点","「折梅花挿頭」の返り点と書き下し",11,"第11回の例と同じ文。動詞は「折」と「挿」。"],[9,5,6,"比べる","詩と和歌の共通点",12,"「二月の雪」は本物の雪ではなく、白い梅の花。"],[10,4,6,"比べる","和歌だけにあるもの",12,"「かをれる」＝香っている。香りは詩のほうにはない。"]]},
+{ex:"令和7年度第1回",id:"R7-1",dai:"大問4 問4・問5",src:"『海道記』と『梅花無尽蔵』",st:4,story:"東海道の旅の文章と漢詩",q:[[23,2,4,"訳","「東遊雖屢踏危機」の解釈",8,"「雖」は「～といへども」＝～だが。「屢」は「しばしば」。"],[24,1,3,"返り点","「至今枝有六銖衣」の返り点",11,"「今に至るまで」はレ点、「六銖の衣有り」は一・二点。"],[25,5,5,"比べる","文章と詩の説明",12,"「比較している」「一切排して」などの言いすぎを消す。"]]},
+{ex:"令和5年度第2回",id:"R5-2",dai:"大問5 問3〜問5",src:"『呂氏春秋』（古文は『古事談』）",st:5,story:"いましめてくれる家来を大切にした王と、鐘の音の話",q:[[19,2,5,"理由","家来に爵位を与えないと非難される理由",12,"「将に～んとす」。いっしょにいて楽ではないが、自分のためになる家来。"],[20,5,5,"空欄","ＤとＥに入る漢字",12,"前の段落と反対の内容になる。「不安」の反対は「安」、「得」の反対は「喪」。"],[22,3,5,"比べる","【文章Ⅲ】の説明",12,"だれがだれの判断を正したのか。師曠が平公を正した。"]]},
+{ex:"令和5年度第1回",id:"R5-1",dai:"大問5 問2〜問4",src:"『伝習録』（古文は『うひ山ぶみ』）",st:6,story:"木を育てることと、学問の始め方",q:[[18,4,5,"内容","「凡百外好皆然」の説明",12,"「然り」＝そのとおり。前の文の、詩文に心がそれる例を受けている。"],[19,2,5,"空欄","Ｃ〜Ｅに入る語",12,"枝を切ると根や幹が育つ、という木の話として考える。"],[22,5,5,"比べる","古文との共通点",12,"「専一」＝一つに集中する。余分なものを取り除く。"]]},
+{ex:"令和4年度第2回",id:"R4-2",dai:"大問5 問3〜問5",src:"『世説新語』（古文は『古今著聞集』）",st:7,story:"料理の速さと牛の速さを競う、二人の金持ち",q:[[19,3,5,"理由","豆のかゆがすぐできた理由",12,"「予め」＝前もって。都督の会話文が答え。"],[20,4,5,"内容","くやしがった要因の組合せ",12,"「此の三事」＝豆のかゆ、にらの料理、牛。三つを本文からさがす。"],[21,1,5,"比べる","二つの文章の後半の共通点",12,"どちらも、種明かしをしている。"],[22,4,5,"比べる","話を聞いたあとの様子",12,"片方は言い返せず、片方はまねをして競い合う。"]]},
+{ex:"令和3年度第2回",id:"R3-2",dai:"大問5 問3〜問5",src:"『笑林』（古文は『正法眼蔵随聞記』）",st:8,story:"山鳥を鳳凰だと信じて買った人の話",q:[[19,5,5,"指示語","「之」が指すもの",12,"だまされた人＝「路人」。同じ人を指す「之」をさがす。"],[20,2,5,"理由","国の人が本物だと思った理由",12,"お金を惜しまず、献上できないことだけをくやんだ。"],[21,1,5,"比べる","二人の王の行動",12,"それぞれの王が、だれのために何をしたかを一文で言う。"]]},
+{ex:"令和3年度第1回",id:"R3-1",dai:"大問5 問3〜問5",src:"『韓非子』（古文は『竹馬抄』ほか）",st:9,story:"正しい政治をして評価されず、悪い政治をしてほめられた役人",q:[[19,3,5,"内容","「今臣得たり」で何がわかったか",12,"役人の皮肉。税を重くし、側近に取り入ったらほめられた。"],[20,1,5,"理由","王が官印を受け取らなかった理由",12,"役人の話を聞いて、側近の悪口を信じていたと気づいた。"],[22,2,5,"比べる","王に必要だったもの",12,"近い人にも遠い人にも、広く目を向けること。"]]},
+{ex:"令和4年度第1回",id:"R4-1",dai:"大問5 問4〜問6",src:"『論衡』（古文は『無名抄』）",st:10,story:"文章に大切なのは言葉の飾りか、心か",q:[[20,5,5,"理由","手柄を立てる者が少ない理由",12,"「故に」の前。言葉の飾りばかりで、根本が見えていない。"],[21,3,5,"内容","文章や言葉についての考え",7,"「豈」は反語。花や葉（言葉）は、根（心）から生まれる。"],[22,4,5,"比べる","二つの文章のちがい",12,"それぞれの文章を一文でまとめてから選ぶ。"]]}
+];
+
+</script>
+<script>
+{
+const { esc, km, vtext, kobun, arrange, vt, stem, tate, choice } = View, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KEY = "kounin-kanbun-v1", NUM = "①②③④⑤", SITE = "https://realizefield.github.io/kanbun/";
+let P = { l: {}, s: {} }; try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const pad = (n) => String(n).padStart(2, "0"), main = $("#main"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let sound = false, auto = false, timers = [];
+const au = new Audio();
+const stop = () => { au.pause(); timers.forEach(clearTimeout); timers = []; };
+function play(id, face, wait, done) {
+  const later = () => done && timers.push(setTimeout(done, wait));
+  au.pause(); if (!sound) return later();
+  au.src = `audio/${id}.mp3`; face && face.classList.add("on");
+  const rest = () => face && face.classList.remove("on");
+  au.onpause = rest; au.onended = () => { rest(); done && done(); };
+  au.play().catch((e) => { rest(); if (e.name !== "AbortError") later(); });
+}
+const lessonDone = (n) => (P.l[n] || {}).best != null, setDone = (n) => P.s[n] != null;
+
+// 読む順に光らせる
+function flow(box, src, loop, done) {
+  const u = Kunten.parse(src), od = Kunten.order(u);
+  box.innerHTML = `<div class="rd">${vtext(src)}<div class="out" aria-live="off"></div></div>`;
+  const out = $(".out", box); let n = 0;
+  const step = () => {
+    if (!box.isConnected) return;
+    if (n >= od.length) { if (loop) timers.push(setTimeout(() => flow(box, src, loop), 3200)); else done && done(); return; }
+    const e = od[n++], c = $(`[data-i="${e.i}"]`, box);
+    $$(".lit", box).forEach((x) => x.classList.remove("lit")); c.classList.add("lit");
+    c.insertAdjacentHTML("beforeend", `<span class="no"${$(".no", c) ? ' style="top:14px"' : ""}>${n}</span>`);
+    out.textContent += Kunten.piece(u[e.i], e.second);
+    calm ? step() : timers.push(setTimeout(step, 850));
+  };
+  timers.push(setTimeout(step, calm ? 0 : 700));
+}
+function tapGame(box, src, meaning, done) {
+  const u = Kunten.parse(src), od = Kunten.order(u); let n = 0;
+  box.innerHTML = `<div class="rd"><div class="tap">${vtext(src)}</div><div class="out" role="status"></div></div><p class="small msg" role="status">最初に読む字はどれ？</p>`;
+  const out = $(".out", box), msg = $(".msg", box);
+  $$(".tap .cl[data-i]", box).forEach((c) => {
+    c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-label", $("b", c).textContent);
+    const hit = () => {
+      if (n >= od.length || c.classList.contains("lit")) return;
+      if (od[n].i === +c.dataset.i) {
+        c.classList.add("lit"); c.insertAdjacentHTML("beforeend", `<span class="no">${++n}</span>`); out.textContent += Kunten.piece(u[od[n - 1].i], false);
+        msg.textContent = n === od.length ? `大正解！　意味：${meaning}` : "その調子！　次は？"; if (n === od.length) done && done();
+      } else {
+        const k = u[+c.dataset.i].k || ""; c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+        msg.textContent = /[レ二三下中]/.test(k) ? `この字には「${k}」の印があります。まだ待ちましょう。` : "おしい！　もっと上に、先に読める字がありませんか。";
+      }
+    };
+    c.onclick = hit; c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(); } };
+  });
+}
+function cards(box, list) {
+  box.innerHTML = `<p class="small" style="margin:0">カードをタップすると、めくれます。</p><div class="cards">${list.map((c, i) => `<button data-c="${i}" aria-pressed="false"></button>`).join("")}</div>`;
+  $$("[data-c]", box).forEach((b) => {
+    const c = list[+b.dataset.c], front = `<span class="z${c[0].length > 2 ? " l" : ""}">${esc(c[0])}</span>`; b.innerHTML = front;
+    b.onclick = () => { const o = b.classList.toggle("open"); b.setAttribute("aria-pressed", o); b.innerHTML = o ? `<span class="zz">${esc(c[0])}</span><span class="y">${esc(c[1])}</span>${c[2] ? `<span class="i">${esc(c[2])}</span>` : ""}` : front; };
+  });
+}
+// 5択・4択
+function quiz(box, qs, seed, onDone, lessonLinks) {
+  let done = 0, got = 0, pts = 0;
+  box.innerHTML = qs.map((q, i) => { const a = arrange(q, seed, i), st = stem(q), v = tate(q);
+    return `<div class="q" data-q="${i}"><p class="pt">問${i + 1}${q.p ? `（${q.p}点）` : ""}</p><p class="qt">${km(st.t)}</p><div class="qb">${st.fig}<div class="opts${v ? " tate" : ""}">${a.list.map((c, j) => `<button data-j="${j}"><span class="k">${j + 1}</span><span class="ch">${choice(q, c)}</span></button>`).join("")}</div></div><div class="exp" hidden></div></div>`; }).join("") + `<div class="end"></div>`;
+  qs.forEach((q, i) => { const el = $(`[data-q="${i}"]`, box), a = arrange(q, seed, i), bs = $$(".opts button", el);
+    bs.forEach((b, j) => b.onclick = () => {
+      bs.forEach((x, k) => { x.disabled = true; if (k === a.ans) x.classList.add("right"); }); const ok = j === a.ans; if (!ok) b.classList.add("wrong");
+      const e = $(".exp", el); e.hidden = false;
+      e.innerHTML = `<b>${ok ? "正解！" : `正解は ${NUM[a.ans]}`}</b>　${km(q.e)}` + (!ok && lessonLinks && q.l ? `<br>復習：${q.l.map((n) => `<a href="#l${pad(n)}">第${n}回</a>`).join("　")}` : "");
+      done++; if (ok) { got++; pts += q.p || 0; }
+      if (done === qs.length) onDone(got, pts, $(".end", box));
+    }); });
+}
+// ホーム
+function home() {
+  const next = LESSONS.find((l) => !lessonDone(l.no)), nset = SETS.find((s) => !setDone(s.no));
+  const li = (id, done, now, n, t, m, d) => `<li><a href="#${id}" class="${done ? "done" : now ? "now" : ""}"><span class="n">${n}</span><b>${esc(t)}</b><span class="m">${m}</span><span class="d">${d}</span></a></li>`;
+  main.innerHTML = `<div class="hero"><div class="w"><div><h1>漢文は、<br>順番パズル。</h1>
+   <p>はじめて漢文を読む人が、高認（高等学校卒業程度認定試験）の過去問を解けるようになるまでの教材です。1回20〜30分。四国めたんの声を聞きながら、字をタップして進みます。</p>
+   <div class="row"><a class="btn" href="#${next ? "l" + pad(next.no) : nset ? "t" + nset.no : "kakomon"}">${next ? (next.no === 1 ? "第1回をはじめる" : `つづきから（第${next.no}回）`) : nset ? `類題${nset.no}へ` : "過去問へ"}</a></div></div>
+   <div class="demo board" id="demo"></div></div></div>
+  <div class="w">
+  ${PARTS.map((p, k) => `<section class="part"><h2>${esc(p)}</h2><ul class="path">${LESSONS.filter((l) => l.part === k).map((l) => li("l" + pad(l.no), lessonDone(l.no), next === l, `第${l.no}回`, l.title, esc(l.sub), lessonDone(l.no) ? `確認問題 ${P.l[l.no].best}/4` : (P.l[l.no] || {}).seen ? "説明まで見ました" : "まだ")).join("")}</ul></section>`).join("")}
+  <section class="part"><h2>第4部　過去問類題で力だめし</h2><ul class="path">${SETS.map((s) => li("t" + s.no, setDone(s.no), !next && nset === s, `類題${s.no}　${esc(s.type)}`, s.title, esc(s.skill), setDone(s.no) ? `ベスト ${P.s[s.no]}/${s.qs.reduce((a, q) => a + q.p, 0)}点` : `目安${s.time}分`)).join("")}</ul></section>
+  <section class="part"><h2>第5部　本物の過去問へ</h2><div class="card"><p style="margin:0 0 10px">解く順番と、1問ごとのヒントをまとめました。印刷した過去問を手もとに置いて使います。</p><a class="btn s" href="#kakomon">過去問の進み方を見る</a></div></section>
+  <section class="part"><h2>進め方のめやす</h2>
+   <div class="card"><h2>じっくりコース（10週間・週3日）</h2><table class="plan"><tr><th>1〜4週目</th><td>1週間に3回分ずつ、第1回〜第12回</td></tr><tr><th>5〜7週目</th><td>類題1〜8。まちがえたら、表示された回へもどる</td></tr><tr><th>8〜10週目</th><td>過去問10回分。漢文のところだけなら、1回分は15〜20分ほど</td></tr></table></div>
+   <div class="card"><h2>いそぎコース（試験が近い人）</h2><table class="plan"><tr><th>先にやる</th><td>第1・2・4・5・7・8・9・11・12回</td></tr><tr><th>次に</th><td>類題1・2・3</td></tr><tr><th>最後に</th><td>過去問の令和7年度第2回、令和6年度第2回・第1回、令和7年度第1回</td></tr></table></div>
+   <p class="small">予定どおりに進まない日があっても、だいじょうぶ。記録はこの端末に残るので、いつでも続きから始められます。</p></section></div>`;
+  flow($("#demo"), "読ム[二]漢文ヲ[一]", true);
+}
+// 各回
+function lesson(no) {
+  const l = LESSONS[no - 1], nx = LESSONS[no];
+  main.innerHTML = `<div class="w"><div class="head"><p class="n">第${no}回　${esc(l.sub)}</p><h1>${esc(l.title)}</h1></div>
+   <div class="tabs" role="tablist"><button role="tab" data-t="a">めたんと学ぶ</button><button role="tab" data-t="b">まとめ</button><button role="tab" data-t="c">確認問題</button></div><div id="pane"></div></div>`;
+  const pane = $("#pane");
+  const tab = (t) => { stop(); $$(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t)); ({ a: talk, b: sum, c: test })[t](); };
+  $$(".tabs button").forEach((b) => b.onclick = () => tab(b.dataset.t));
+  function talk() {
+    let i = -1;
+    pane.innerHTML = `<div class="stage"><div class="say"><div class="ava">めたん</div><div class="bub" aria-live="polite">第${no}回へようこそ。音を出して聞きますか。それとも、文字だけで進みますか。</div></div><div class="board"><div class="row" style="justify-content:center"><button class="btn" id="on">音声つきで始める</button><button class="btn s" id="off">文字だけで始める</button></div></div><div class="ctl" hidden><button class="btn s" id="prev">もどる</button><div class="dots">${l.scenes.map(() => "<i></i>").join("")}</div><div class="row"><button class="btn s" id="again">もう一度</button><button class="btn s" id="auto" aria-pressed="false">自動</button><button class="btn" id="next">次へ</button></div></div><p class="hint" role="status"></p></div>`;
+    // 自動：音声と図の両方が終わったら次へ。問題の場面は、答えるまで待つ
+    let heard = false, shown = false, gap = 0, adv = 0;
+    const hint = () => { const k = i >= 0 ? l.scenes[i].show.k : ""; $(".hint", pane).textContent = !auto ? "" : (k === "tap" || k === "pick") && !shown ? "自動で進みます。ここは、答えると次へ進みます。" : "自動で進みます。止めるときは、もう一度「自動」を押してください。"; };
+    const ready = () => { hint(); clearTimeout(adv); if (auto && heard && shown) timers.push(adv = setTimeout(() => go(1), gap)); };
+    const flip = () => { if (!auto || !heard) return; const c = $$(".cards button:not(.open)", pane)[0]; if (!c) { shown = true; return ready(); } c.click(); timers.push(adv = setTimeout(flip, 1800)); };
+    const setAuto = (on) => { auto = on; const b = $("#auto"); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); clearTimeout(adv); ready(); if (on && i >= 0 && l.scenes[i].show.k === "cards" && !shown) flip(); };
+    const seen = (g) => { shown = true; gap = g; ready(); };
+    const go = (d) => { stop(); heard = shown = false; gap = 1200; i += d; if (i < 0) i = 0; if (i >= l.scenes.length) { (P.l[no] = P.l[no] || {}).seen = 1; save(); tab("b"); return; }
+      const s = l.scenes[i], x = s.show, bd = $(".board", pane); $(".ctl", pane).hidden = false; $(".bub", pane).textContent = s.say; $$(".dots i", pane).forEach((e, k) => e.classList.toggle("on", k <= i));
+      $("#prev").disabled = i === 0; $("#next").textContent = i === l.scenes.length - 1 ? "まとめへ" : "次へ";
+      bd.innerHTML = "";
+      if (x.k === "text") { bd.innerHTML = `<div class="big">${x.h}</div>`; shown = true; }
+      if (x.k === "flow") flow(bd, x.t, false, () => seen(1500)); if (x.k === "tap") tapGame(bd, x.t, x.m, () => seen(3500)); if (x.k === "cards") cards(bd, x.c);
+      if (x.k === "pick") { const d = document.createElement("div"); d.style.width = "100%"; bd.append(d); quiz(d, [x], no + i, () => seen(2500 + x.e.length * 110)); }
+      hint();
+      play(`l${pad(no)}-${i + 1}`, $(".ava", pane), 1000 + s.say.length * 130, () => { heard = true; x.k === "cards" && !shown ? flip() : ready(); }); };
+    $("#on").onclick = () => { sound = true; go(1); }; $("#off").onclick = () => { sound = false; go(1); };
+    $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1); $("#again").onclick = () => go(0); $("#auto").onclick = () => setAuto(!auto); setAuto(auto);
+  }
+  function sum() {
+    pane.innerHTML = `<div class="card"><h2>この回のまとめ</h2><ul>${l.sum.map((s) => `<li>${s}</li>`).join("")}</ul></div>
+     <div class="exs">${l.ex.map(([t, k, m]) => `<div><div><p class="small">意味</p><p>${esc(m)}</p></div><div class="fg">${vtext(t)}${vt(k)}</div></div>`).join("")}</div>
+     <div class="card past">${l.pk ? `<div class="fg">${vtext(l.pk)}</div>` : ""}<div>過去問では：${esc(l.past)}</div></div>
+     ${l.site.length ? `<details><summary>もっと練習したい人へ</summary><p>「漢文 はじめから」のサイトに、くわしい解説と練習があります。${l.site.map((n) => `<a href="${SITE}#k${pad(n)}" target="_blank" rel="noopener">第${n}講</a>`).join("　")}</p></details>` : ""}
+     <button class="btn" id="tq">確認問題へ</button>`;
+    $("#tq").onclick = () => { tab("c"); scrollTo(0, 0); };
+  }
+  function test() {
+    quiz(pane, l.qs, no, (g, _, end) => { const r = P.l[no] = P.l[no] || {}; r.best = Math.max(r.best || 0, g); save();
+      end.innerHTML = `<div class="card res"><p class="sc">${g} / ${l.qs.length}</p><p>${g === l.qs.length ? "全問正解！　次へ進みましょう。" : g >= 3 ? "よくできました。まちがえた問題の解説を読んで、次へ進みましょう。" : "まとめをもう一度見てから、やり直してみましょう。"}</p><div class="row" style="justify-content:center"><button class="btn s" id="re">もう一度</button><a class="btn" href="#${nx ? "l" + pad(nx.no) : "t1"}">${nx ? `第${nx.no}回へ` : "類題1へ"}</a></div></div>`;
+      $("#re").onclick = () => { test(); scrollTo(0, 0); }; });
+  }
+  tab("a");
+}
+// 類題
+function setPage(no) {
+  const s = SETS[no - 1], full = s.qs.reduce((a, q) => a + q.p, 0);
+  const ko = (s.ko || []).map((k) => `<p class="tl">${esc(k.label)}</p>${kobun(k.t)}<p class="src">${esc(k.src)}</p>`).join("");
+  const kan = s.kan.map((k) => `${k.label ? `<p class="tl">${esc(k.label)}</p>` : ""}${vtext(k.t, { bare: k.bare, cls: k.poem ? "poem" : "" })}${k.src ? `<p class="src">${esc(k.src)}</p>` : ""}`).join("");
+  main.innerHTML = `<div class="w"><div class="head"><p class="n">類題${no}　${esc(s.type)}　目安${s.time}分・${full}点</p><h1>${esc(s.title)}</h1></div>
+   <p>${esc(s.lead)}</p>${no === 3 ? kan + ko : ko + kan}${s.ko ? "" : `<p class="src">（${esc(s.src)}による。）</p>`}
+   <p class="small">本文は縦書きです。左へスクロールすると続きが読めます。</p>
+   <div class="card"><ul class="notes">${s.notes.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul></div><div id="qz"></div>
+   <details id="kd"><summary>書き下し文・現代語訳と朗読（解き終わってから）</summary><p><button class="btn s" id="rd">四国めたんの朗読を聞く</button></p>${s.kan.map((k) => kobun(k.poem ? k.t.split("／").map(Kunten.kaki).join("\n") : k.kd)).join("")}${s.yaku.split("／").map((y) => `<p>${esc(y)}</p>`).join("")}</details></div>`;
+  $("#rd").onclick = () => { if (!au.paused) { au.pause(); return; } sound = true; play("s" + no); };
+  $$(".kan,.ko", main).forEach((e) => { e.tabIndex = 0; });
+  quiz($("#qz"), s.qs, no, (g, p, end) => { P.s[no] = Math.max(P.s[no] || 0, p); save(); const nx = SETS[no];
+    end.innerHTML = `<div class="card res"><p class="sc">${p} / ${full}点</p><p>${p >= full * .7 ? "目標の7割をこえました！" : "目標は7割。まちがえた問題の「復習」の回を見てから、もう一度やってみましょう。"}</p><div class="row" style="justify-content:center"><button class="btn s" id="re">もう一度</button><a class="btn" href="#${nx ? "t" + nx.no : "kakomon"}">${nx ? `類題${nx.no}へ` : "過去問へ"}</a></div></div>`;
+    $("#kd").open = true; $("#re").onclick = () => { setPage(no); scrollTo(0, 0); }; }, true);
+}
+// 過去問
+function past() {
+  main.innerHTML = `<div class="w"><div class="head"><p class="n">第5部</p><h1>本物の過去問の進み方</h1></div>
+   <p>今の試験に近い、短い問題の回から順に並べました。まず自分で解き、わからないときだけヒントを開きます。問題は<a href="https://www.mext.go.jp/a_menu/koutou/shiken/1421021.htm" target="_blank" rel="noopener">文部科学省のページ</a>にもあります。</p>
+   ${PAST.map((p) => `<div class="card"><h2>${p.st}　${esc(p.ex)}　${esc(p.dai)}</h2><p style="margin:0 0 6px">${esc(p.story)}<br><span class="small">${esc(p.src)}　漢文に関わる問題の合計 ${p.q.reduce((a, q) => a + q[2], 0)}点</span></p>${p.q.map((q) => { const st = stem({ q: q[4] }); return `<div class="pq"><span class="no">解答番号${q[0]}</span><div><p><span class="tag">${esc(q[3])}</span>${esc(st.t)}（${q[2]}点）</p><button>ヒント</button> <button>正解</button><p hidden>${esc(q[6])}　<a href="#l${pad(q[5])}">第${q[5]}回</a></p><p hidden><b>正解は ${NUM[q[1] - 1]}</b></p></div>${st.k ? vt(st.k) : ""}</div>`; }).join("")}</div>`).join("")}
+   <p class="small">正解と配点は、文部科学省の解答・配点表によります。ヒントはこの教材で作ったものです。</p></div>`;
+  $$(".pq", main).forEach((e) => { const b = $$("button", e), t = $$("p[hidden]", e); b.forEach((x, i) => x.onclick = () => { t[i].hidden = !t[i].hidden; }); });
+}
+function route() {
+  stop(); const h = location.hash.slice(1); let m;
+  if ((m = h.match(/^l(\d\d)$/)) && LESSONS[+m[1] - 1]) lesson(+m[1]); else if ((m = h.match(/^t(\d)$/)) && SETS[+m[1] - 1]) setPage(+m[1]); else if (h === "kakomon") past(); else home();
+  $$(".top a").forEach((a) => { const on = a.getAttribute("href") === "#" + (h === "kakomon" ? h : "home"); on && (h === "kakomon" || !m) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+}
+</script>
+</body></html>
