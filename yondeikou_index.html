@@ -682,7 +682,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
         <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-kg01">─</span></div>
       </div>
       <div class="sc-btn-row">
-        <a href="keigo_01.html" class="sc-btn" onclick="touch(&#39;kg01&#39;)">📖 学習する</a>
+        <span class="sc-btn" style="background:#e5e7eb;color:#6b7280;cursor:default;">準備中</span>
       </div>
       <div class="abc-row">
         <span class="abc-lbl">理解度：</span>
@@ -703,7 +703,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
         <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-kg02">─</span></div>
       </div>
       <div class="sc-btn-row">
-        <a href="keigo_02.html" class="sc-btn" onclick="touch(&#39;kg02&#39;)">📖 学習する</a>
+        <span class="sc-btn" style="background:#e5e7eb;color:#6b7280;cursor:default;">準備中</span>
       </div>
       <div class="abc-row">
         <span class="abc-lbl">理解度：</span>
@@ -724,7 +724,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
         <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-kg03">6/22</span></div>
       </div>
       <div class="sc-btn-row">
-        <a href="keigo_03.html" class="sc-btn" onclick="touch(&#39;kg03&#39;)">📖 学習する</a>
+        <span class="sc-btn" style="background:#e5e7eb;color:#6b7280;cursor:default;">準備中</span>
       </div>
       <div class="abc-row">
         <span class="abc-lbl">理解度：</span>
@@ -745,7 +745,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
         <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-kg04">─</span></div>
       </div>
       <div class="sc-btn-row">
-        <a href="keigo_04.html" class="sc-btn" onclick="touch(&#39;kg04&#39;)">📖 学習する</a>
+        <span class="sc-btn" style="background:#e5e7eb;color:#6b7280;cursor:default;">準備中</span>
       </div>
       <div class="abc-row">
         <span class="abc-lbl">理解度：</span>
@@ -1096,16 +1096,16 @@ const UNITS = [
   // ── 敬語 ──
   {id:'kg01',num:'敬語①',title:'敬語の基本',group:'keigo1',
    sub:['尊敬語・謙譲語・丁寧語の区別','フラッシュカード形式','例文の正誤判断'],
-   href:'keigo_01.html'},
+   href:''},
   {id:'kg02',num:'敬語②',title:'敬語の使い方',group:'keigo1',
    sub:['場面に応じた敬語の選択','二重敬語に注意','実例で練習'],
-   href:'keigo_02.html'},
+   href:''},
   {id:'kg03',num:'敬語③',title:'日常のNG表現',group:'keigo1',
    sub:['街でよく見る間違い敬語','「〜させていただく」の誤用','正しい表現に直す練習'],
-   href:'keigo_03.html'},
+   href:''},
   {id:'kg04',num:'敬語④',title:'敬語 実戦問題',group:'keigo1',
    sub:['高認・入試レベルの問題','10問・スコア表示','総仕上げ'],
-   href:'keigo_04.html'},
+   href:''},
   // ── 会話文読解 ──
   {id:'k_n01',num:'入門①',title:'放課後の会話',group:'kaiwa-nyumon',
    sub:['誰が何を言っているかを追う','迷いの原因を読み取る','ここに注意・解説・話の流れの使い方'],
@@ -1177,7 +1177,7 @@ function buildCards(){
         <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-${u.id}">─</span></div>
       </div>
       <div class="sc-btn-row">
-        <a href="${u.href}" class="sc-btn" onclick="touch('${u.id}')">📖 学習する</a>
+        ${u.href?`<a href="${u.href}" class="sc-btn" onclick="touch('${u.id}')">📖 学習する</a>`:`<span class="sc-btn" style="background:#e5e7eb;color:#6b7280;cursor:default;">準備中</span>`}
       </div>
       <div class="abc-row">
         <span class="abc-lbl">理解度：</span>
